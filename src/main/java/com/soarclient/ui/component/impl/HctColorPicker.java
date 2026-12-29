@@ -1,4 +1,5 @@
 package com.soarclient.ui.component.impl;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import com.soarclient.skia.gl.Canvas.*;
 
@@ -11,7 +12,6 @@ import com.soarclient.skia.Skia;
 import com.soarclient.ui.component.Component;
 import com.soarclient.ui.component.handler.impl.HctColorPickerHandler;
 import com.soarclient.utils.mouse.MouseUtils;
-import org.lwjgl.glfw.GLFW;
 
 import java.awt.Color;
 
@@ -80,7 +80,7 @@ public class HctColorPicker extends Component {
 	@Override
 	public void mousePressed(double mouseX, double mouseY, int button) {
 
-		if (MouseUtils.isInside(mouseX, mouseY, x, y, width, height) && button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+		if (MouseUtils.isInside(mouseX, mouseY, x, y, width, height) && button == InputConstants.MOUSE_BUTTON_LEFT) {
 			dragging = true;
 		}
 	}

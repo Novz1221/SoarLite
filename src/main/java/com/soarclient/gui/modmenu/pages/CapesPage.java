@@ -1,4 +1,5 @@
 package com.soarclient.gui.modmenu.pages;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import com.soarclient.Soar;
 import com.soarclient.animation.SimpleAnimation;
@@ -23,7 +24,6 @@ import com.soarclient.utils.file.dialog.SoarFileDialog;
 import com.soarclient.utils.language.I18n;
 import com.soarclient.utils.mouse.MouseUtils;
 import it.unimi.dsi.fastutil.objects.ObjectObjectImmutablePair;
-import org.lwjgl.glfw.GLFW;
 
 import javax.imageio.ImageIO;
 import java.awt.Color;
@@ -250,7 +250,7 @@ public class CapesPage extends Page {
         super.mouseReleased(mouseX, mouseY, button);
         addButton.mouseReleased(mouseX, mouseY, button);
 
-        if (button != GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+        if (button != InputConstants.MOUSE_BUTTON_LEFT) {
             return;
         }
 

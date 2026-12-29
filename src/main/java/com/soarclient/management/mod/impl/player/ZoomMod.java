@@ -1,7 +1,6 @@
 
 package com.soarclient.management.mod.impl.player;
 
-import org.lwjgl.glfw.GLFW;
 import net.minecraft.client.input.KeyEvent;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.soarclient.animation.SimpleAnimation;
@@ -37,7 +36,7 @@ public class ZoomMod extends Mod {
 	private BooleanSetting smoothCameraSetting = new BooleanSetting("setting.smoothcamera",
 			"setting.smoothcamera.description", Icon.MOTION_BLUR, this, true);
 	private KeybindSetting keybindSetting = new KeybindSetting("setting.keybind", "setting.keybind.description",
-			Icon.KEYBOARD, this, InputConstants.getKey(new KeyEvent(GLFW.GLFW_KEY_C, 0, 0)));
+			Icon.KEYBOARD, this, InputConstants.getKey(new KeyEvent(InputConstants.KEY_C, 0, 0)));
 
 	public ZoomMod() {
 		super("mod.zoom.name", "mod.zoom.description", Icon.ZOOM_IN, ModCategory.PLAYER);

@@ -1,4 +1,5 @@
 package com.soarclient.gui.modmenu.component;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import com.soarclient.skia.gl.Canvas.*;
 
@@ -23,7 +24,6 @@ import com.soarclient.utils.ColorUtils;
 import com.soarclient.utils.language.I18n;
 import com.soarclient.utils.mouse.MouseUtils;
 import com.soarclient.utils.mouse.ScrollHelper;
-import org.lwjgl.glfw.GLFW;
 
 import java.awt.Color;
 import java.util.ArrayList;
@@ -179,7 +179,7 @@ public class NavigationRail extends Component {
             float itemX = isWinStyle ? x + (width - selWidth) / 2 : x + (width / 2) - (selWidth / 2);
             float itemY = y + offsetY;
 
-            if (MouseUtils.isInside(mouseX, translatedMouseY, itemX, itemY, selWidth, selHeight) && button == GLFW.GLFW_MOUSE_BUTTON_LEFT && !currentNavigation.equals(n)) {
+            if (MouseUtils.isInside(mouseX, translatedMouseY, itemX, itemY, selWidth, selHeight) && button == InputConstants.MOUSE_BUTTON_LEFT && !currentNavigation.equals(n)) {
                 n.pressed = true;
             }
             offsetY += itemSpacing;
@@ -202,7 +202,7 @@ public class NavigationRail extends Component {
             float itemX = isWinStyle ? x + (width - selWidth) / 2 : x + (width / 2) - (selWidth / 2);
             float itemY = y + offsetY;
 
-            if (MouseUtils.isInside(mouseX, translatedMouseY, itemX, itemY, selWidth, selHeight) && button == GLFW.GLFW_MOUSE_BUTTON_LEFT && !currentNavigation.equals(n)) {
+            if (MouseUtils.isInside(mouseX, translatedMouseY, itemX, itemY, selWidth, selHeight) && button == InputConstants.MOUSE_BUTTON_LEFT && !currentNavigation.equals(n)) {
                 currentNavigation.animation = new EaseStandard(Duration.MEDIUM_3, 1, 0);
                 currentNavigation = n;
                 parent.setCurrentPage(n.page);

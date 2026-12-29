@@ -3,8 +3,9 @@ package com.soarclient.mixin.mixins.minecraft.client.render;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.soarclient.management.mod.impl.player.OldAnimationsMod;
 import com.soarclient.management.mod.impl.render.CustomHandMod;
-import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.client.renderer.ItemInHandRenderer;
+import net.minecraft.client.renderer.state.level.PlayerRenderState;
+import net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState;
+import net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
@@ -18,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(ItemInHandRenderer.class)
+@Mixin(FirstPersonHandsAndItemsRenderer.class)
 public abstract class MixinHeldItemRenderer {
 
     @Shadow
@@ -27,7 +28,7 @@ public abstract class MixinHeldItemRenderer {
     }
 
     @Inject(method = "submitArmWithItem", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;pushPose()V", shift = At.Shift.AFTER))
-    private void applyHandTransforms(AbstractClientPlayer player, float frameInterp, float xRot,
+    private void applyHandTransforms(PlayerRenderState player, FirstPersonHandsAndItemsRenderState hands, float frameInterp, float xRot,
             InteractionHand hand, float attack, ItemStack itemStack, float inverseArmHeight,
             PoseStack poseStack, SubmitNodeCollector collector, int lightCoords, CallbackInfo ci) {
         CustomHandMod handMod = CustomHandMod.getInstance();
@@ -48,13 +49,13 @@ public abstract class MixinHeldItemRenderer {
             poseStack.scale(0.93F, 1.0F, 1.0F);
         }
 
-        if (animations.isOldBreaking() && player.isUsingItem()) {
+        if (animations.isOldBreaking() && player.avatarRenderState.isUsingItem) {
             ItemUseAnimation useAnimation = itemStack.getUseAnimation();
             if (useAnimation == ItemUseAnimation.EAT || useAnimation == ItemUseAnimation.DRINK
                     || useAnimation == ItemUseAnimation.BLOCK || useAnimation == ItemUseAnimation.BOW) {
                 HumanoidArm arm = hand == InteractionHand.MAIN_HAND
-                        ? player.getMainArm()
-                        : player.getMainArm().getOpposite();
+                        ? player.avatarRenderState.mainArm
+                        : player.avatarRenderState.mainArm.getOpposite();
                 applyItemArmAttackTransform(poseStack, arm, attack);
             }
         }

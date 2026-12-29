@@ -84,8 +84,13 @@ public class PackDisplayMod extends SimpleHUDMod {
 
         if (!profileToRender.getId().equals(cachedPackId)) {
             LOGGER.info("Resource pack changed, updating icon cache for: " + profileToRender.getId());
-            try (PackResources resourcePack = profileToRender.open()) {
-                this.cachedPackIcon = extractPackIcon(resourcePack);
+            try (var packs = profileToRender.open()) {
+                this.cachedPackIcon = null;
+                for (PackResources layer : packs.toList()) {
+                    try (layer) {
+                        if (this.cachedPackIcon == null) this.cachedPackIcon = extractPackIcon(layer);
+                    }
+                }
                 this.cachedPackId = profileToRender.getId();
             } catch (Exception e) {
                 LOGGER.error("Error while creating resource pack for caching: " + profileToRender.getId(), e);

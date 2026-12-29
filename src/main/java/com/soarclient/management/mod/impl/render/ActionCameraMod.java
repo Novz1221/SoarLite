@@ -1,4 +1,5 @@
 package com.soarclient.management.mod.impl.render;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import com.soarclient.management.mod.Mod;
 import com.soarclient.management.mod.ModCategory;
@@ -6,7 +7,6 @@ import com.soarclient.management.mod.settings.Setting;
 import com.soarclient.management.mod.settings.impl.BooleanSetting;
 import com.soarclient.management.mod.settings.impl.NumberSetting;
 import com.soarclient.skia.font.Icon;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,7 +19,7 @@ public class ActionCameraMod extends Mod {
     private final NumberSetting maxDistance = new NumberSetting("mod.actioncamera.max_distance", "mod.actioncamera.max_distance.desc", Icon.ZOOM_OUT, this, 20.0f, 1.0f, 50.0f, 0.5f);
 
     private Vec3 cameraPos;
-    private int key = GLFW.GLFW_KEY_F6;
+    private int key = InputConstants.KEY_F6;
 
     public ActionCameraMod() {
         super("mod.ActionCameraMod.name", "mod.ActionCameraMod.description", Icon.CAMERA, ModCategory.RENDER);

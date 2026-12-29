@@ -1,4 +1,5 @@
 package com.soarclient.gui.modmenu.pages;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import com.soarclient.Soar;
 import com.soarclient.animation.SimpleAnimation;
@@ -16,7 +17,6 @@ import com.soarclient.utils.ColorUtils;
 import com.soarclient.utils.SearchUtils;
 import com.soarclient.utils.language.I18n;
 import com.soarclient.utils.mouse.MouseUtils;
-import org.lwjgl.glfw.GLFW;
 
 import java.awt.Color;
 import java.util.ArrayList;
@@ -161,7 +161,7 @@ public class SettingsPage extends Page {
 		for (Item i : filteredItems) {
 			float itemY = y + offsetY;
 
-			if (MouseUtils.isInside(mouseX, relativeMouseY, x + leftMargin, itemY, itemWidth, itemHeight) && button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+			if (MouseUtils.isInside(mouseX, relativeMouseY, x + leftMargin, itemY, itemWidth, itemHeight) && button == InputConstants.MOUSE_BUTTON_LEFT) {
 				parent.setCurrentPage(new SettingsImplPage(parent, this.getClass(), i.mod));
 				this.setTransition(new LeftRightTransition(true));
 				return; // Exit after finding the clicked item

@@ -1,9 +1,9 @@
 package com.soarclient.ui.component.impl;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.awt.Color;
 
 import com.soarclient.management.mod.impl.settings.ModMenuSettings;
-import org.lwjgl.glfw.GLFW;
 
 import com.soarclient.Soar;
 import com.soarclient.animation.SimpleAnimation;
@@ -106,7 +106,7 @@ public class Switch extends Component {
 
 	@Override
 	public void mousePressed(double mouseX, double mouseY, int button) {
-		if (MouseUtils.isInside(mouseX, mouseY, x, y, width, height) && button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+		if (MouseUtils.isInside(mouseX, mouseY, x, y, width, height) && button == InputConstants.MOUSE_BUTTON_LEFT) {
 			pressed = true;
 		}
 	}
@@ -114,7 +114,7 @@ public class Switch extends Component {
 	@Override
 	public void mouseReleased(double mouseX, double mouseY, int button) {
 
-		if (MouseUtils.isInside(mouseX, mouseY, x, y, width, height) && button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+		if (MouseUtils.isInside(mouseX, mouseY, x, y, width, height) && button == InputConstants.MOUSE_BUTTON_LEFT) {
 			enabled = !enabled;
 
 			if (handler instanceof SwitchHandler sHandler) {

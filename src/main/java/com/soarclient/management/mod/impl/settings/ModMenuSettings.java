@@ -14,7 +14,6 @@ import com.soarclient.skia.font.Fonts;
 import com.soarclient.skia.font.Icon;
 import com.soarclient.utils.language.I18n;
 import com.soarclient.utils.language.Language;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -29,7 +28,7 @@ public class ModMenuSettings extends Mod {
     private boolean languageInitialized = false;
 
     private KeybindSetting keybindSetting = new KeybindSetting("setting.keybind", "setting.keybind.description",
-        Icon.KEYBOARD, this, InputConstants.getKey(new KeyEvent(GLFW.GLFW_KEY_RIGHT_SHIFT, 0, 0)));
+        Icon.KEYBOARD, this, InputConstants.getKey(new KeyEvent(InputConstants.KEY_RSHIFT, 0, 0)));
     private BooleanSetting darkModeSetting = new BooleanSetting("setting.darkmode", "setting.darkmode.description",
         Icon.DARK_MODE, this, false);
     private HctColorSetting hctColorSetting = new HctColorSetting("setting.color", "setting.color.description",

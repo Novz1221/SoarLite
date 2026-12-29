@@ -1,7 +1,6 @@
 package com.soarclient.ui.component.impl;
 
 import com.soarclient.management.mod.impl.settings.ModMenuSettings;
-import org.lwjgl.glfw.GLFW;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.soarclient.Soar;
 import com.soarclient.management.color.api.ColorPalette;
@@ -90,7 +89,7 @@ public class Keybind extends Component {
 
 	@Override
 	public void mousePressed(double mouseX, double mouseY, int button) {
-		if (MouseUtils.isInside(mouseX, mouseY, x, y, width, height) && button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+		if (MouseUtils.isInside(mouseX, mouseY, x, y, width, height) && button == InputConstants.MOUSE_BUTTON_LEFT) {
 			pressAnimation.onPressed(mouseX, mouseY, x, y);
 		}
 	}
@@ -99,7 +98,7 @@ public class Keybind extends Component {
 	public void mouseReleased(double mouseX, double mouseY, int button) {
 
 		if (MouseUtils.isInside(mouseX, mouseY, x, y, width, height) && !binding) {
-			if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+			if (button == InputConstants.MOUSE_BUTTON_LEFT) {
 				binding = true;
 			}
 			return;
@@ -107,9 +106,9 @@ public class Keybind extends Component {
 
 		if (binding) {
 
-			if (button == GLFW.GLFW_MOUSE_BUTTON_MIDDLE) {
+			if (button == InputConstants.MOUSE_BUTTON_MIDDLE) {
 				setKeyCode(InputConstants.UNKNOWN);
-			} else if (button != GLFW.GLFW_MOUSE_BUTTON_LEFT && button != GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
+			} else if (button != InputConstants.MOUSE_BUTTON_LEFT && button != InputConstants.MOUSE_BUTTON_RIGHT) {
 				setKeyCode(InputConstants.Type.MOUSE.getOrCreate(button));
 			}
 
@@ -122,7 +121,7 @@ public class Keybind extends Component {
     @Override
     public void keyPressed(int keyCode, int scanCode, int modifiers) {
         if (binding) {
-            if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+            if (keyCode == InputConstants.KEY_ESCAPE) {
                 setKeyCode(InputConstants.UNKNOWN);
             } else {
                 setKeyCode(InputConstants.getKey(new KeyEvent(keyCode, scanCode, modifiers)));

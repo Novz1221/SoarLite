@@ -1,10 +1,10 @@
 package com.soarclient.gui.modmenu.pages.profile;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
-import org.lwjgl.glfw.GLFW;
 
 import com.soarclient.Soar;
 import com.soarclient.gui.api.SoarGui;
@@ -152,7 +152,7 @@ public class ProfileAddPage extends SimplePage {
 			float iconX = x + offset + 20 + (icon.ordinal() * iconSize) + (icon.ordinal() * 12);
 			float iconY = y + offset + 106;
 			
-			if(MouseUtils.isInside(mouseX, mouseY, iconX, iconY, iconSize, iconSize) && button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+			if(MouseUtils.isInside(mouseX, mouseY, iconX, iconY, iconSize, iconSize) && button == InputConstants.MOUSE_BUTTON_LEFT) {
 				
 				if(icon.equals(ProfileIcon.CUSTOM)) {
 					
@@ -192,7 +192,7 @@ public class ProfileAddPage extends SimplePage {
 			component.keyPressed(keyCode, scanCode, modifiers);
 		}
 
-		if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+		if (keyCode == InputConstants.KEY_ESCAPE) {
 			parent.setClosable(true);
 			parent.setCurrentPage(prevPage);
 		}

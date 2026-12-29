@@ -3,7 +3,6 @@ package com.soarclient.management.mod.impl.player;
 import java.util.Arrays;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.input.KeyEvent;
-import org.lwjgl.glfw.GLFW;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.soarclient.event.EventBus;
 import com.soarclient.event.client.ClientTickEvent;
@@ -25,7 +24,7 @@ public class TaplookMod extends Mod {
 	private BooleanSetting toggleSetting = new BooleanSetting("setting.toggle", "setting.toggle.description",
 			Icon.SWITCH, this, false);
 	private KeybindSetting keybindSetting = new KeybindSetting("setting.keybind", "setting.keybind.description",
-			Icon.KEYBOARD, this, InputConstants.getKey(new KeyEvent(GLFW.GLFW_KEY_V, 0, 0)));
+			Icon.KEYBOARD, this, InputConstants.getKey(new KeyEvent(InputConstants.KEY_V, 0, 0)));
 
 	public TaplookMod() {
 		super("mod.taplook.name", "mod.taplook.description", Icon.TOUCH_APP, ModCategory.PLAYER);

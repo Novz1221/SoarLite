@@ -1,4 +1,5 @@
 package com.soarclient.ui.component.impl;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import com.soarclient.Soar;
 import com.soarclient.animation.SimpleAnimation;
@@ -111,7 +112,7 @@ public class Slider extends Component {
 
 	@Override
 	public void mousePressed(double mouseX, double mouseY, int button) {
-		if (MouseUtils.isInside(mouseX, mouseY, x, y, width, height) && button == 0) {
+		if (MouseUtils.isInside(mouseX, mouseY, x, y, width, height) && button == InputConstants.MOUSE_BUTTON_LEFT) {
 			dragging = true;
 		}
 	}

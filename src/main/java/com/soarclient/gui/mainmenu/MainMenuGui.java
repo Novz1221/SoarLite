@@ -1,4 +1,5 @@
 package com.soarclient.gui.mainmenu;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -108,7 +109,7 @@ public class MainMenuGui extends SimpleSoarGui {
 
         buttons.add(new MainMenuButton("menu.options", Icon.SETTINGS,
             centerX - buttonWidth / 2, centerY + (60 * scaleFactor), buttonWidth, scaleFactor, () -> {
-            client.gui.setScreen(new OptionsScreen(this.build(), client.options, false));
+            client.gui.setScreen(new OptionsScreen(this.build(), client.options));
         }));
 
         buttons.add(new MainMenuButton("menu.quit", Icon.CLOSE,
@@ -605,14 +606,14 @@ public class MainMenuGui extends SimpleSoarGui {
         }
 
         public void mousePressed(int mouseX, int mouseY, int mouseButton) {
-            if (MouseUtils.isInside(mouseX, mouseY, x, y, width, height) && mouseButton == 0) {
+            if (MouseUtils.isInside(mouseX, mouseY, x, y, width, height) && mouseButton == InputConstants.MOUSE_BUTTON_LEFT) {
                 pressedPos = new int[]{mouseX - (int) x, mouseY - (int) y};
                 pressAnimation.onPressed(mouseX, mouseY, x, y);
             }
         }
 
         public void mouseReleased(int mouseX, int mouseY, int mouseButton) {
-            if (MouseUtils.isInside(mouseX, mouseY, x, y, width, height) && mouseButton == 0) {
+            if (MouseUtils.isInside(mouseX, mouseY, x, y, width, height) && mouseButton == InputConstants.MOUSE_BUTTON_LEFT) {
                 action.run();
             }
             pressAnimation.onReleased(mouseX, mouseY, x, y);

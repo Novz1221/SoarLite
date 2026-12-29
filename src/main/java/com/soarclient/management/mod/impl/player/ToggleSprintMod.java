@@ -11,14 +11,13 @@ import com.soarclient.management.mod.ModCategory;
 import com.soarclient.management.mod.settings.impl.BooleanSetting;
 import com.soarclient.management.mod.settings.impl.KeybindSetting;
 import com.soarclient.skia.font.Icon;
-import org.lwjgl.glfw.GLFW;
 
 public class ToggleSprintMod extends Mod {
 
     private static ToggleSprintMod instance;
 
     private final BooleanSetting toggled = new BooleanSetting("setting.togglesprint.toggled", "setting.togglesprint.toggled.description", Icon.TOGGLE_ON, this, true);
-    private final KeybindSetting sprintKey = new KeybindSetting("setting.togglesprint.keybind", "setting.togglesprint.keybind.description", Icon.KEYBOARD, this, InputConstants.getKey(new KeyEvent(GLFW.GLFW_KEY_LEFT_CONTROL, 0, 0)));
+    private final KeybindSetting sprintKey = new KeybindSetting("setting.togglesprint.keybind", "setting.togglesprint.keybind.description", Icon.KEYBOARD, this, InputConstants.getKey(new KeyEvent(InputConstants.KEY_LCONTROL, 0, 0)));
 
     public ToggleSprintMod() {
         super("mod.togglesprint.name", "mod.togglesprint.description", Icon.DIRECTIONS_RUN, ModCategory.PLAYER);

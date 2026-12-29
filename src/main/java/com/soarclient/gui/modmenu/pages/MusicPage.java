@@ -1,4 +1,5 @@
 package com.soarclient.gui.modmenu.pages;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import com.soarclient.skia.gl.Canvas.*;
 
@@ -20,7 +21,6 @@ import com.soarclient.skia.font.Icon;
 import com.soarclient.utils.ColorUtils;
 import com.soarclient.utils.SearchUtils;
 import com.soarclient.utils.mouse.MouseUtils;
-import org.lwjgl.glfw.GLFW;
 
 import java.awt.Color;
 import java.io.File;
@@ -207,7 +207,7 @@ public class MusicPage extends Page {
             return;
         }
 
-        if (button != GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+        if (button != InputConstants.MOUSE_BUTTON_LEFT) {
             return;
         }
 

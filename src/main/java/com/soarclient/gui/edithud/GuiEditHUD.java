@@ -1,11 +1,11 @@
 package com.soarclient.gui.edithud;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.client.gui.screens.Screen;
-import org.lwjgl.glfw.GLFW;
 
 import com.soarclient.Soar;
 import com.soarclient.gui.api.SimpleSoarGui;
@@ -83,7 +83,7 @@ public class GuiEditHUD extends SimpleSoarGui {
 	@Override
 	public void mousePressed(double mouseX, double mouseY, int button) {
 		getHoveredMod(mouseX, mouseY).ifPresent(mod -> {
-			if (button == GLFW.GLFW_MOUSE_BUTTON_MIDDLE) {
+			if (button == InputConstants.MOUSE_BUTTON_MIDDLE) {
 				mod.getPosition().setScale(1.0F);
 				return;
 			}
@@ -92,7 +92,7 @@ public class GuiEditHUD extends SimpleSoarGui {
 					(float) (mouseY - mod.getPosition().getY()));
 			selectedMod = Optional.of(ObjectObjectImmutablePair.of(mod, offset));
 
-			snapping = button == 0;
+			snapping = button == InputConstants.MOUSE_BUTTON_LEFT;
 		});
 	}
 
@@ -104,7 +104,7 @@ public class GuiEditHUD extends SimpleSoarGui {
 
 	@Override
 	public void keyPressed(int keyCode, int scanCode, int modifiers) {
-		if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+		if (keyCode == InputConstants.KEY_ESCAPE) {
 			HUDCore.isEditing = false;
 			Soar.getInstance().getConfigManager().save(ConfigType.MOD);
 			client.gui.setScreen(prevScreen);

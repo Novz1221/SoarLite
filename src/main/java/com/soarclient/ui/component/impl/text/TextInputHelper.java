@@ -1,6 +1,6 @@
 package com.soarclient.ui.component.impl.text;
+import com.mojang.blaze3d.platform.InputConstants;
 
-import org.lwjgl.glfw.GLFW;
 
 import com.soarclient.utils.MathUtils;
 import net.minecraft.client.Minecraft;
@@ -26,71 +26,71 @@ public class TextInputHelper {
 
 		if (!focused) {
 			return;
-		} else if (modifiers == GLFW.GLFW_MOD_CONTROL && keyCode == GLFW.GLFW_KEY_C) {
+		} else if (modifiers == InputConstants.MOD_CONTROL && keyCode == InputConstants.KEY_C) {
 			client.keyboardHandler.setClipboard(this.getSelectedText());
 			return;
-		} else if (modifiers == GLFW.GLFW_MOD_CONTROL && keyCode == GLFW.GLFW_KEY_V) {
+		} else if (modifiers == InputConstants.MOD_CONTROL && keyCode == InputConstants.KEY_V) {
 			writeText(client.keyboardHandler.getClipboard());
 			return;
-		} else if (modifiers == GLFW.GLFW_MOD_CONTROL && keyCode == GLFW.GLFW_KEY_X) {
+		} else if (modifiers == InputConstants.MOD_CONTROL && keyCode == InputConstants.KEY_X) {
 			client.keyboardHandler.setClipboard(this.getSelectedText());
 			this.writeText("");
 			return;
-		} else if (modifiers == GLFW.GLFW_MOD_CONTROL && keyCode == GLFW.GLFW_KEY_A) {
+		} else if (modifiers == InputConstants.MOD_CONTROL && keyCode == InputConstants.KEY_A) {
 			this.setCursorPosition(this.text.length());
 			this.setSelectionPos(0);
 			return;
 		} else {
 			switch (keyCode) {
-			case GLFW.GLFW_KEY_BACKSPACE:
-				if (modifiers == GLFW.GLFW_MOD_CONTROL) {
+			case InputConstants.KEY_BACKSPACE:
+				if (modifiers == InputConstants.MOD_CONTROL) {
 					this.deleteWords(-1);
 				} else {
 					this.deleteFromCursor(-1);
 				}
 				return;
-			case GLFW.GLFW_KEY_HOME:
-				if (keyCode == GLFW.GLFW_KEY_LEFT_SHIFT) {
+			case InputConstants.KEY_HOME:
+				if (keyCode == InputConstants.KEY_LSHIFT) {
 					this.setSelectionPos(0);
 				} else {
 					this.setCursorPosition(0);
 				}
 				return;
-			case GLFW.GLFW_KEY_LEFT:
-				if (modifiers == GLFW.GLFW_MOD_SHIFT) {
-					if (modifiers == GLFW.GLFW_MOD_CONTROL) {
+			case InputConstants.KEY_LEFT:
+				if (modifiers == InputConstants.MOD_SHIFT) {
+					if (modifiers == InputConstants.MOD_CONTROL) {
 						this.setSelectionPos(this.getNthWordFromPos(-1, this.selectionEnd));
 					} else {
 						this.setSelectionPos(this.selectionEnd - 1);
 					}
-				} else if (modifiers == GLFW.GLFW_MOD_CONTROL) {
+				} else if (modifiers == InputConstants.MOD_CONTROL) {
 					this.setCursorPosition(this.getNthWordFromCursor(-1));
 				} else {
 					this.moveCursorBy(-1);
 				}
 				return;
-			case GLFW.GLFW_KEY_RIGHT:
-				if (keyCode == GLFW.GLFW_KEY_LEFT_SHIFT) {
-					if (modifiers == GLFW.GLFW_MOD_CONTROL) {
+			case InputConstants.KEY_RIGHT:
+				if (keyCode == InputConstants.KEY_LSHIFT) {
+					if (modifiers == InputConstants.MOD_CONTROL) {
 						this.setSelectionPos(this.getNthWordFromPos(1, this.selectionEnd));
 					} else {
 						this.setSelectionPos(this.selectionEnd + 1);
 					}
-				} else if (modifiers == GLFW.GLFW_MOD_CONTROL) {
+				} else if (modifiers == InputConstants.MOD_CONTROL) {
 					this.setCursorPosition(this.getNthWordFromCursor(1));
 				} else {
 					this.moveCursorBy(1);
 				}
 				return;
-			case GLFW.GLFW_KEY_END:
-				if (modifiers == GLFW.GLFW_MOD_SHIFT) {
+			case InputConstants.KEY_END:
+				if (modifiers == InputConstants.MOD_SHIFT) {
 					this.setSelectionPos(this.text.length());
 				} else {
 					this.setCursorPosition(this.text.length());
 				}
 				return;
-			case GLFW.GLFW_KEY_DELETE:
-				if (modifiers == GLFW.GLFW_MOD_CONTROL) {
+			case InputConstants.KEY_DELETE:
+				if (modifiers == InputConstants.MOD_CONTROL) {
 					this.deleteWords(1);
 				} else {
 					this.deleteFromCursor(1);

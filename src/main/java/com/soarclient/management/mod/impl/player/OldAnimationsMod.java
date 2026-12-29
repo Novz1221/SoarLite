@@ -58,6 +58,6 @@ public class OldAnimationsMod extends Mod {
 	}
 	
 	private boolean isv1_8() {
-		return ViaFabricPlus.getImpl().getTargetVersion().equals(ProtocolVersion.v1_8);
+		return ViaFabricPlus.api().targetVersion().equals(ProtocolVersion.v1_8);
 	}
 }

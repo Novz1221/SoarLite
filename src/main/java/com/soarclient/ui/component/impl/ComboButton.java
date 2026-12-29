@@ -1,4 +1,5 @@
 package com.soarclient.ui.component.impl;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import com.soarclient.Soar;
 import com.soarclient.animation.Animation;
@@ -15,7 +16,6 @@ import com.soarclient.ui.component.handler.impl.ComboButtonHandler;
 import com.soarclient.utils.ColorUtils;
 import com.soarclient.utils.language.I18n;
 import com.soarclient.utils.mouse.MouseUtils;
-import org.lwjgl.glfw.GLFW;
 
 import java.awt.Color;
 import java.util.List;
@@ -80,7 +80,7 @@ public class ComboButton extends Component {
 
 	@Override
 	public void mousePressed(double mouseX, double mouseY, int button) {
-		if (MouseUtils.isInside(mouseX, mouseY, x, y, width, height) && button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+		if (MouseUtils.isInside(mouseX, mouseY, x, y, width, height) && button == InputConstants.MOUSE_BUTTON_LEFT) {
 			pressAnimation.onPressed(mouseX, mouseY, x, y);
 		}
 	}
@@ -91,7 +91,7 @@ public class ComboButton extends Component {
 		int max = options.size();
 		int index = options.indexOf(option);
 
-		if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+		if (button == InputConstants.MOUSE_BUTTON_LEFT) {
 
 			if (MouseUtils.isInside(mouseX, mouseY, x, y, 32, 32)) {
 

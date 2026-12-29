@@ -3,7 +3,6 @@ package com.soarclient.management.mod.impl.hud;
 import java.text.DecimalFormat;
 import net.minecraft.client.input.KeyEvent;
 
-import org.lwjgl.glfw.GLFW;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.soarclient.event.EventBus;
 import com.soarclient.event.client.ClientTickEvent;
@@ -21,7 +20,7 @@ public class StopwatchMod extends SimpleHUDMod {
 	private DecimalFormat timeFormat = new DecimalFormat("0.00");
 
 	private KeybindSetting keybindSetting = new KeybindSetting("setting.keybind", "setting.keybind.description",
-			Icon.KEYBOARD, this, InputConstants.getKey(new KeyEvent(GLFW.GLFW_KEY_P, 0, 0)));
+			Icon.KEYBOARD, this, InputConstants.getKey(new KeyEvent(InputConstants.KEY_P, 0, 0)));
 
 	public StopwatchMod() {
 		super("mod.stopwatch.name", "mod.stopwatch.description", Icon.TIMER);

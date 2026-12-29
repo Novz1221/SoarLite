@@ -1,4 +1,5 @@
 package com.soarclient.gui.modmenu.component;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import com.soarclient.Soar;
 import com.soarclient.animation.SimpleAnimation;
@@ -21,7 +22,6 @@ import com.soarclient.ui.component.impl.IconButton;
 import com.soarclient.ui.component.impl.text.TextField;
 import com.soarclient.utils.Multithreading;
 import com.soarclient.utils.mouse.MouseUtils;
-import org.lwjgl.glfw.GLFW;
 
 import java.awt.*;
 import java.io.File;
@@ -249,7 +249,7 @@ public class MusicControlBar extends Component {
 
             // 检查音量图标点击（静音/取消静音）
             if (MouseUtils.isInside(mouseX, mouseY, volumeX - 30, volumeY - 6, 24, 24)
-                    && button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+                    && button == InputConstants.MOUSE_BUTTON_LEFT) {
                 MusicManager musicManager = Soar.getInstance().getMusicManager();
                 if (musicManager.getVolume() > 0) {
                     lastVolume = musicManager.getVolume();
@@ -262,7 +262,7 @@ public class MusicControlBar extends Component {
 
             // 检查音量控制条点击
             if (MouseUtils.isInside(mouseX, mouseY, volumeX - 2, volumeY - 4, volumeControlWidth + 4, 12)
-                    && button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+                    && button == InputConstants.MOUSE_BUTTON_LEFT) {
                 isDraggingVolume = true;
                 updateVolumeFromMouse(mouseX, volumeX, volumeControlWidth);
                 return;
@@ -309,7 +309,7 @@ public class MusicControlBar extends Component {
         float iconWidth = Skia.getTextBounds(icon, Fonts.getRegular(24)).getWidth();
 
         if (MouseUtils.isInside(mouseX, mouseY, x + width - iconWidth - 16, y, 32, 32)
-                && button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+                && button == InputConstants.MOUSE_BUTTON_LEFT) {
             addMusic = !addMusic;
         }
         String refreshIcon = Icon.REFRESH;
@@ -317,7 +317,7 @@ public class MusicControlBar extends Component {
         float refreshX = x + width - iconWidth - refreshIconWidth - 40;
 
         if (MouseUtils.isInside(mouseX, mouseY, refreshX - 16, y, 32, 32)
-                && button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+                && button == InputConstants.MOUSE_BUTTON_LEFT) {
             Multithreading.runAsync(() -> {
                 try {
                     Soar.getInstance().getMusicManager().load();
@@ -370,7 +370,7 @@ public class MusicControlBar extends Component {
         @Override
         public void mouseReleased(double mouseX, double mouseY, int button) {
             if (MouseUtils.isInside(mouseX, mouseY, x - 13, y - 13, 28, 28)
-                    && button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+                    && button == InputConstants.MOUSE_BUTTON_LEFT) {
                 task.run();
             }
         }

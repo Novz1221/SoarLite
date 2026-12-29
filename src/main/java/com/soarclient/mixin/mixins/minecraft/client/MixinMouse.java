@@ -8,7 +8,6 @@ import com.soarclient.management.mod.impl.hud.CPSDisplayMod;
 import com.soarclient.management.mod.settings.impl.KeybindSetting;
 import net.minecraft.client.MouseHandler;
 import net.minecraft.client.input.MouseButtonInfo;
-import org.lwjgl.glfw.GLFW;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -19,7 +18,7 @@ public class MixinMouse {
 
     @Inject(method = "onButton", at = @At("TAIL"))
     private void handleMouseButton(long window, MouseButtonInfo buttonInfo, int action, CallbackInfo ci) {
-        boolean pressed = action == GLFW.GLFW_PRESS;
+        boolean pressed = action == InputConstants.PRESS;
         InputConstants.Key key = InputConstants.Type.MOUSE.getOrCreate(buttonInfo.button());
         for (KeybindSetting setting : Soar.getInstance().getModManager().getKeybindSettings()) {
             if (setting.getKey().equals(key)) {

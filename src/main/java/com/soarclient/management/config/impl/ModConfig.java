@@ -113,30 +113,13 @@ public class ModConfig extends Config {
 											s.getName());
 
 									String inType = JsonUtils.getStringProperty(innerSettingJsonObject, "type", "");
-									InputConstants.Type type = null;
-
-									if (inType.equals("key")) {
-										type = InputConstants.Type.KEYSYM;
-									} else if (inType.equals("mouse")) {
-										type = InputConstants.Type.MOUSE;
-									} else {
-										type = InputConstants.Type.SCANCODE;
-									}
-
 									int code = JsonUtils.getIntProperty(innerSettingJsonObject, "code", -1);
-
-									if (!inType.isEmpty()) {
-
-										if (type.equals(InputConstants.Type.MOUSE)) {
-											ks.setKey(InputConstants.Type.MOUSE.getOrCreate(code));
-										} else if (type.equals(InputConstants.Type.KEYSYM)) {
-											ks.setKey(InputConstants.Type.KEYSYM.getOrCreate(code));
-										} else {
-											ks.setKey(InputConstants.Type.SCANCODE.getOrCreate(code));
-										}
-									} else {
-										ks.setKey(ks.getDefaultKey());
-									}
+                                    // GLFW codes in older profiles have a different meaning in SDL.
+                                    switch (inType) {
+                                        case "keyboard-sdl" -> ks.setKey(InputConstants.Type.KEYBOARD.getOrCreate(code));
+                                        case "mouse-sdl" -> ks.setKey(InputConstants.Type.MOUSE.getOrCreate(code));
+                                        default -> ks.setKey(ks.getDefaultKey());
+                                    }
 								}
 
 								if (s instanceof NumberSetting) {
@@ -231,16 +214,7 @@ public class ModConfig extends Config {
 						JsonObject innerSettingJsonObject = new JsonObject();
 						KeybindSetting ks = (KeybindSetting) s;
 
-						String saveType = "";
-						InputConstants.Type type = ks.getKey().getType();
-
-						if (type.equals(InputConstants.Type.KEYSYM)) {
-							saveType = "key";
-						} else if (type.equals(InputConstants.Type.MOUSE)) {
-							saveType = "mouse";
-						} else {
-							saveType = "scancode";
-						}
+						String saveType = ks.getKey().getType() == InputConstants.Type.MOUSE ? "mouse-sdl" : "keyboard-sdl";
 
 						innerSettingJsonObject.addProperty("type", saveType);
 						innerSettingJsonObject.addProperty("code", ks.getKey().getValue());

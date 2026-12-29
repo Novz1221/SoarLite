@@ -1,11 +1,11 @@
 package com.soarclient.ui.component.impl;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import com.soarclient.skia.gl.Canvas.*;
 
 import java.awt.Color;
 
 import com.soarclient.management.mod.impl.settings.ModMenuSettings;
-import org.lwjgl.glfw.GLFW;
 
 import com.soarclient.Soar;
 import com.soarclient.management.color.api.ColorPalette;
@@ -47,14 +47,14 @@ public class Button extends Component {
 	@Override
 	public void mousePressed(double mouseX, double mouseY, int button) {
 
-		if (MouseUtils.isInside(mouseX, mouseY, x, y, width, height) && button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+		if (MouseUtils.isInside(mouseX, mouseY, x, y, width, height) && button == InputConstants.MOUSE_BUTTON_LEFT) {
 			pressAnimation.onPressed(mouseX, mouseY, x, y);
 		}
 	}
 
 	@Override
 	public void mouseReleased(double mouseX, double mouseY, int button) {
-		if (MouseUtils.isInside(mouseX, mouseY, x, y, width, height) && button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+		if (MouseUtils.isInside(mouseX, mouseY, x, y, width, height) && button == InputConstants.MOUSE_BUTTON_LEFT) {
 			if (handler instanceof ButtonHandler) {
 				((ButtonHandler) handler).onAction();
 			}

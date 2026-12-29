@@ -1,6 +1,6 @@
 package com.soarclient.ui.component.impl.text;
+import com.mojang.blaze3d.platform.InputConstants;
 
-import org.lwjgl.glfw.GLFW;
 
 import com.soarclient.Soar;
 import com.soarclient.animation.Animation;
@@ -115,7 +115,7 @@ public class TextField extends Component {
 
 		boolean isInside = MouseUtils.isInside(mouseX, mouseY, x, y, width, height);
 
-		if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+		if (button == InputConstants.MOUSE_BUTTON_LEFT) {
 
 			if (isInside && !isFocused()) {
 				input.setFocused(true);
@@ -127,7 +127,7 @@ public class TextField extends Component {
 
 	@Override
 	public void keyPressed(int keyCode, int scanCode, int modifiers) {
-		if (modifiers == GLFW.GLFW_MOD_CONTROL && keyCode == GLFW.GLFW_KEY_F && !isFocused()) {
+		if (modifiers == InputConstants.MOD_CONTROL && keyCode == InputConstants.KEY_F && !isFocused()) {
 			input.setFocused(true);
 		} else {
 			input.keyPressed(keyCode, scanCode, modifiers);

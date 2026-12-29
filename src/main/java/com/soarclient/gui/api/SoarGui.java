@@ -1,4 +1,5 @@
 package com.soarclient.gui.api;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import com.soarclient.Soar;
 import com.soarclient.animation.Animation;
@@ -12,7 +13,6 @@ import com.soarclient.management.mod.impl.settings.ModMenuSettings;
 import com.soarclient.skia.Skia;
 import com.soarclient.ui.component.Component;
 import com.soarclient.utils.Multithreading;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -171,7 +171,7 @@ public abstract class SoarGui extends SimpleSoarGui {
 	@Override
 	public void keyPressed(int keyCode, int scanCode, int modifiers) {
 
-		if (keyCode == GLFW.GLFW_KEY_ESCAPE && inOutAnimation.getEnd() == 1 && closable) {
+		if (keyCode == InputConstants.KEY_ESCAPE && inOutAnimation.getEnd() == 1 && closable) {
 			close();
 		}
 

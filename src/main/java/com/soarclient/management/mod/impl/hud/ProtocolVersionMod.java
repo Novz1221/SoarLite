@@ -18,7 +18,7 @@ public class ProtocolVersionMod extends SimpleHUDMod {
 
 	@Override
 	public String getText() {
-		return "Protocol Version: " + ViaFabricPlus.getImpl().getTargetVersion().getName();
+		return "Protocol Version: " + ViaFabricPlus.api().targetVersion().getName();
 	}
 
 	@Override

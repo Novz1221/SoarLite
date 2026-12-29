@@ -1,4 +1,5 @@
 package com.soarclient.gui.modmenu.pages;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import com.soarclient.Soar;
 import com.soarclient.gui.api.SoarGui;
@@ -11,7 +12,6 @@ import com.soarclient.skia.Skia;
 import com.soarclient.skia.font.Icon;
 import com.soarclient.utils.SearchUtils;
 import com.soarclient.utils.language.I18n;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -165,7 +165,7 @@ public class SettingsImplPage extends Page {
             b.keyPressed(keyCode, scanCode, modifiers);
         }
 
-        if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+        if (keyCode == InputConstants.KEY_ESCAPE) {
             parent.setClosable(true);
             parent.setCurrentPage(prevPage);
         }

@@ -68,7 +68,7 @@ public abstract class MixinMinecraftClient implements IMixinMinecraftClient {
             return;
         }
         if (!level.getBlockState(blockHitResult.getBlockPos()).isAir()) {
-            level.addBreakingBlockEffect(blockHitResult.getBlockPos(), blockHitResult.getDirection());
+            level.addBreakingBlockEffects(blockHitResult.getBlockPos(), blockHitResult.getDirection(), false);
             ((IMixinLivingEntity) player).fakeSwingHand(InteractionHand.MAIN_HAND);
         }
     }

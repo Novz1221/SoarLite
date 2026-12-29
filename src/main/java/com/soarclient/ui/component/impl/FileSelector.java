@@ -1,4 +1,5 @@
 package com.soarclient.ui.component.impl;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import com.soarclient.Soar;
 import com.soarclient.management.color.api.ColorPalette;
@@ -13,7 +14,6 @@ import com.soarclient.utils.file.dialog.SoarFileDialog;
 import com.soarclient.utils.language.I18n;
 import com.soarclient.utils.mouse.MouseUtils;
 import it.unimi.dsi.fastutil.objects.ObjectObjectImmutablePair;
-import org.lwjgl.glfw.GLFW;
 
 import java.awt.Color;
 import java.io.File;
@@ -72,7 +72,7 @@ public class FileSelector extends Component {
 
 	@Override
 	public void mousePressed(double mouseX, double mouseY, int button) {
-		if (MouseUtils.isInside(mouseX, mouseY, x, y, width, height) && button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+		if (MouseUtils.isInside(mouseX, mouseY, x, y, width, height) && button == InputConstants.MOUSE_BUTTON_LEFT) {
 			pressAnimation.onPressed(mouseX, mouseY, x, y);
 			Multithreading.runAsync(() -> {
 

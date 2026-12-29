@@ -2,7 +2,7 @@ package com.soarclient.mixin.mixins.minecraft.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.soarclient.management.mod.impl.render.OverlayEditorMod;
-import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.state.level.PlayerRenderState;
 import net.minecraft.client.renderer.ScreenEffectRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class MixinInGameOverlayRenderer {
 
     @Inject(method = "submitWater", at = @At("HEAD"), cancellable = true)
-    private static void clearWater(Minecraft minecraft, PoseStack poseStack,
+    private static void clearWater(PlayerRenderState.WaterOverlay water, PoseStack poseStack,
             SubmitNodeCollector collector, CallbackInfo ci) {
         OverlayEditorMod mod = OverlayEditorMod.getInstance();
         if (mod != null && mod.isEnabled() && mod.isClearWater()) {

@@ -35,6 +35,7 @@ jobs:
         run: |
           jar=build/libs/SoarLite-GL-8.0.1+mc26.3.jar
           unzip -tq "$jar"
+          java ci/ArchiveCheck.java "$jar"
           jar tf "$jar" > entries.txt
           grep 'skia/gl/Canvas.class' entries.txt
           grep 'fabric.mod.json' entries.txt

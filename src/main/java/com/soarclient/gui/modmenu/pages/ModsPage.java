@@ -1,4 +1,5 @@
 package com.soarclient.gui.modmenu.pages;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import com.soarclient.skia.gl.Canvas.*;
 
@@ -20,7 +21,6 @@ import com.soarclient.utils.ColorUtils;
 import com.soarclient.utils.SearchUtils;
 import com.soarclient.utils.language.I18n;
 import com.soarclient.utils.mouse.MouseUtils;
-import org.lwjgl.glfw.GLFW;
 
 import java.awt.Color;
 import java.util.ArrayList;
@@ -284,7 +284,7 @@ public class ModsPage extends Page {
         double relativeMouseY = mouseY - scrollHelper.getValue();
         boolean isWinStyle = ModMenuSettings.getInstance().getUiStyleSetting().getOption().equals("win");
 
-        if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+        if (button == InputConstants.MOUSE_BUTTON_LEFT) {
             if (isWinStyle) {
                 handleWinMousePress(mouseX, relativeMouseY);
             } else {
@@ -360,7 +360,7 @@ public class ModsPage extends Page {
         double relativeMouseY = mouseY - scrollHelper.getValue();
         boolean isWinStyle = ModMenuSettings.getInstance().getUiStyleSetting().getOption().equals("win");
 
-        if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+        if (button == InputConstants.MOUSE_BUTTON_LEFT) {
             if (isWinStyle) {
                 handleWinMouseRelease(mouseX, relativeMouseY);
             } else {

@@ -84,7 +84,7 @@ public class SimpleSoarGui {
 
 			@Override
 			public boolean keyPressed(KeyEvent event) {
-				SimpleSoarGui.this.keyPressed(event.key(), event.scancode(), event.modifiers());
+				SimpleSoarGui.this.keyPressed(event.key(), event.keycode(), event.modifiers());
 				return true;
 			}
 

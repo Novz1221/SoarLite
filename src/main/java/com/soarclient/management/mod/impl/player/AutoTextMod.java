@@ -1,6 +1,5 @@
 package com.soarclient.management.mod.impl.player;
 
-import org.lwjgl.glfw.GLFW;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.soarclient.event.EventBus;
 import com.soarclient.event.client.ClientTickEvent;

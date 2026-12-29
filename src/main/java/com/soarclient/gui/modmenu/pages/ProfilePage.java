@@ -1,4 +1,5 @@
 package com.soarclient.gui.modmenu.pages;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import com.soarclient.Soar;
 import com.soarclient.animation.SimpleAnimation;
@@ -21,7 +22,6 @@ import com.soarclient.ui.component.impl.IconButton;
 import com.soarclient.utils.ColorUtils;
 import com.soarclient.utils.SearchUtils;
 import com.soarclient.utils.mouse.MouseUtils;
-import org.lwjgl.glfw.GLFW;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -212,7 +212,7 @@ public class ProfilePage extends Page {
             } else {
                 float itemX = i.xAnimation.getValue();
                 float itemY = i.yAnimation.getValue();
-                if (MouseUtils.isInside(mouseX, relativeMouseY, itemX, itemY, 245, 88) && button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+                if (MouseUtils.isInside(mouseX, relativeMouseY, itemX, itemY, 245, 88) && button == InputConstants.MOUSE_BUTTON_LEFT) {
                     Soar.getInstance().getProfileManager().load(i.profile);
                 }
             }
