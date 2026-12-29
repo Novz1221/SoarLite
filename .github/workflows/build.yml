@@ -6,6 +6,17 @@ on:
 permissions:
   contents: read
 jobs:
+  renderer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - run: bash ci/check.sh
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 20

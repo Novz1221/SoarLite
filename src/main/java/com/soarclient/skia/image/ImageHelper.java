@@ -66,7 +66,7 @@ public class ImageHelper implements AutoCloseable {
 		if (!images.containsKey(key)) {
 			try (FileInputStream stream = new FileInputStream(file)) {
 				images.put(key, Image.makeDeferredFromEncodedBytes(stream.readAllBytes()));
-			} catch (IOException exception) {
+			} catch (IOException | IllegalArgumentException exception) {
 				return false;
 			}
 		}

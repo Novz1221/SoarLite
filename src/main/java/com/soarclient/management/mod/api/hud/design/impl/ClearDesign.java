@@ -16,6 +16,7 @@ public class ClearDesign extends HUDDesign {
 
 	@Override
 	public void drawBackground(float x, float y, float width, float height, float radius) {
+		Skia.drawRoundedRect(x, y, width, height, radius, Color.WHITE);
 		
 		
 	}
@@ -27,11 +28,11 @@ public class ClearDesign extends HUDDesign {
 
 	@Override
 	public Color getTextColor() {
-		return Color.WHITE;
+		return Color.BLACK;
 	}
 
 	@Override
 	public Color getOnTextColor() {
-		return Color.BLACK;
+		return Color.WHITE;
 	}
 }

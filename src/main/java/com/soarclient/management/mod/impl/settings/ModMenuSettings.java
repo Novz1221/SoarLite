@@ -34,10 +34,6 @@ public class ModMenuSettings extends Mod {
         Icon.DARK_MODE, this, false);
     private HctColorSetting hctColorSetting = new HctColorSetting("setting.color", "setting.color.description",
         Icon.PALETTE, this, Hct.from(220, 26, 6));
-    private BooleanSetting blurSetting = new BooleanSetting("setting.blur", "setting.blur.description", Icon.LENS_BLUR,
-        this, true);
-    private NumberSetting blurIntensitySetting = new NumberSetting("setting.blurintensity",
-        "setting.blurintensity.description", Icon.BLUR_LINEAR, this, 5, 1, 20, 1);
 
     private ComboSetting uiStyleSetting = new ComboSetting("setting.uistyle", "setting.uistyle.description",
             Icon.VIEW_QUILT, this, Arrays.asList("MD3", "win"), "MD3");
@@ -168,14 +164,6 @@ public class ModMenuSettings extends Mod {
 
     public HctColorSetting getHctColorSetting() {
         return hctColorSetting;
-    }
-
-    public BooleanSetting getBlurSetting() {
-        return blurSetting;
-    }
-
-    public NumberSetting getBlurIntensitySetting() {
-        return blurIntensitySetting;
     }
 
     public ComboSetting getUiStyleSetting() {
