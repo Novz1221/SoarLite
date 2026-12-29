@@ -29,8 +29,9 @@ public final class SoarMenuButton {
             down = false;
             return;
         }
-        double mx = client.mouseHandler.xpos();
-        double my = client.mouseHandler.ypos();
+        float scale = (float) client.getWindow().getGuiScale();
+        double mx = client.mouseHandler.xpos() / scale;
+        double my = client.mouseHandler.ypos() / scale;
         hovered = MouseUtils.isInside(mx, my, x, y, size, size);
         boolean pressed = hovered && InputConstants.isKeyDown(InputConstants.MOUSE_BUTTON_LEFT);
         if (pressed && !down) openMenu();
@@ -49,15 +50,14 @@ public final class SoarMenuButton {
     }
 
     private static boolean inMenu() {
-        var screen = client.gui.screen();
-        return screen == null || screen.getClass().getName().contains("MainMenuGui")
-            || screen.getClass().getName().contains("GuiModMenu");
+        return client.gui.screen() != null;
     }
 
     private static void updateBounds() {
+        float scale = (float) client.getWindow().getGuiScale();
         size = 40;
-        x = client.getWindow().getScreenWidth() - size - 12;
-        y = 12;
+        x = client.getWindow().getScreenWidth() / scale - size - 8;
+        y = 8;
     }
 
     private static void draw() {

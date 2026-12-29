@@ -49,7 +49,6 @@ public class MainMenuGui extends SimpleSoarGui {
     private static boolean showBackgroundWindow = false;
     private static Switch darkModeSwitch;
     private Button exitCustomizationButton;
-    private MainMenuButton modMenuButton;
     private Button exitBackgroundButton;
     private IconButton addBackgroundButton;
     private List<BackgroundItem> backgroundItems = new ArrayList<>();
@@ -118,9 +117,9 @@ public class MainMenuGui extends SimpleSoarGui {
             client.stop();
         }));
 
-        modMenuButton = new MainMenuButton("Soar Menu", Icon.SETTINGS,
+        buttons.add(new MainMenuButton("Soar Menu", Icon.SETTINGS,
             centerX - buttonWidth / 2, centerY + (180 * scaleFactor), buttonWidth, scaleFactor,
-            com.soarclient.gui.SoarMenuButton::openMenu);
+            com.soarclient.gui.SoarMenuButton::openMenu));
 
         float buttonSize = 40 * scaleFactor;
         float buttonSpacing = 10 * scaleFactor;
