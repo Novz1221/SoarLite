@@ -30,6 +30,15 @@ public record SettingsLayout(float scale, float x, float y, float width, float h
     }
     public float sliderX() { return contentX() + contentWidth() - 203; }
     public float sliderWidth() { return 154; }
+    /** A wider invisible hit area makes the scroll thumb usable on touchscreens. */
+    public Bounds scrollTrack() { return new Bounds(contentX() + contentWidth() - 10, contentY(), 18, contentHeight()); }
+    public Bounds scrollThumb(int count, float scroll) {
+        float total = Math.max(contentHeight(), count * ROW_HEIGHT);
+        float thumb = Math.min(contentHeight(), Math.max(24, contentHeight() * contentHeight() / total));
+        float max = total - contentHeight();
+        float offset = max <= 0 ? 0 : (contentHeight() - thumb) * Math.max(0, Math.min(scroll, max)) / max;
+        return new Bounds(contentX() + contentWidth() - 4, contentY() + offset, 4, thumb);
+    }
     public int rowAt(double mx, double my, int count, float scroll) {
         if (!content().contains(mx, my)) return -1;
         int index = (int) Math.floor((my - contentY() + scroll) / ROW_HEIGHT);

@@ -5,6 +5,7 @@ import com.soarclient.event.client.RenderSkiaEvent;
 import com.soarclient.event.client.RenderSkiaPostEvent;
 import com.soarclient.skia.Skia;
 import com.soarclient.skia.context.SkiaContext;
+import com.soarclient.gui.appearance.MenuWallpaper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
 import org.spongepowered.asm.mixin.Mixin;
@@ -23,6 +24,7 @@ public class MixinGameRenderer {
 		}
 
 		try {
+			MenuWallpaper.renderRequested();
 			Skia.save();
 			try {
 				Skia.scale((float) Minecraft.getInstance().getWindow().getGuiScale());

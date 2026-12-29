@@ -8,11 +8,11 @@ import java.lang.classfile.instruction.InvokeInstruction;
 import java.util.Set;
 
 class ArchiveCheck {
-    static void checkSettingsInput(Path file) throws Exception {
-        String path = "com/soarclient/gui/settings/MinecraftSettingsScreen.class";
+    static void checkSettingsInput(Path file, String screen) throws Exception {
+        String path = "com/soarclient/gui/settings/" + screen + ".class";
         try (var zip = new ZipFile(file.toFile())) {
             var entry = zip.getEntry(path);
-            if (entry == null) throw new IOException("Missing Settings screen");
+            if (entry == null) throw new IOException("Missing " + screen);
             try (var input = zip.getInputStream(entry)) {
                 var model = ClassFile.of().parse(input.readAllBytes());
                 int checked = 0;
@@ -35,7 +35,7 @@ class ArchiveCheck {
                 if (checked != 3) throw new IOException("Missing SDL click/drag/release checks");
             }
         }
-        System.out.println("Verified packaged Settings click/drag/release use SDL left button 1");
+        System.out.println("Verified packaged " + screen + " click/drag/release use SDL left button 1");
     }
     static void checkLivingEntityMixin(Path file) throws Exception {
         String name = "com/soarclient/mixin/mixins/minecraft/entity/MixinLivingEntity.class";
@@ -81,7 +81,8 @@ class ArchiveCheck {
         int count = check(Path.of(args[0]));
         if (count < 17) throw new IOException("Missing bundled libraries");
         checkLivingEntityMixin(Path.of(args[0]));
-        checkSettingsInput(Path.of(args[0]));
+        checkSettingsInput(Path.of(args[0]), "MinecraftSettingsScreen");
+        checkSettingsInput(Path.of(args[0]), "ColorPickerScreen");
         System.out.println("Verified Java ZipFile headers and CRCs: " + count + " nested jars");
     }
 }

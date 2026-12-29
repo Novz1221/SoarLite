@@ -33,13 +33,17 @@ jobs:
       - run: bash gradlew clean build --console=plain
       - name: Check mod contents
         run: |
-          jar=build/libs/SoarLite-GL-8.0.4+mc26.3.jar
+          jar=build/libs/SoarLite-GL-8.0.5+mc26.3.jar
           unzip -tq "$jar"
           java ci/ArchiveCheck.java "$jar"
           jar tf "$jar" > entries.txt
           grep 'skia/gl/Canvas.class' entries.txt
           grep 'fabric.mod.json' entries.txt
           grep 'gui/settings/MinecraftSettingsScreen.class' entries.txt
+          grep 'gui/settings/ColorPickerScreen.class' entries.txt
+          grep 'gui/appearance/MenuWallpaper.class' entries.txt
+          grep 'minecraft/client/gui/MixinScreenWallpaper.class' entries.txt
+          grep 'minecraft/client/gui/MixinSelectionListWallpaper.class' entries.txt
           grep 'minecraft/client/gui/MixinOptionsScreen.class' entries.txt
           if grep -Ei 'skija|viafabricplus|viaversion' entries.txt; then exit 1; fi
           du -h "$jar"
@@ -47,8 +51,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          zip -0j SoarLite-MC26.3.zip build/libs/SoarLite-GL-8.0.4+mc26.3.jar
+          zip -0j SoarLite-MC26.3.zip build/libs/SoarLite-GL-8.0.5+mc26.3.jar
           sha256sum build/libs/*.jar
-          gh release create "gl-8.0.4-${GITHUB_RUN_NUMBER}" SoarLite-MC26.3.zip build/libs/SoarLite-GL-8.0.4+mc26.3.jar \
-            --target "$GITHUB_SHA" --prerelease --title "SoarLite GL 8.0.4 · Settings input & alignment fix" \
-            --notes 'Fix Settings clicks using Minecraft 26.3 SDL mouse constants instead of GLFW button 0. Fix baseline text alignment, center Done, share drawn/clickable control bounds and correct slider hit position. CI checks scaled hit geometry, clipped/scrolling rows and baseline text rendering; in-game/Android behavior unverified. No ViaFabricPlus or Compose. Requires Minecraft 26.3, Fabric API, Loader 0.20.1+, Java 25, OpenGL 3.3. Based on https://github.com/Eatgrapes/SoarClient-fork (MIT).'
+          gh release create "gl-8.0.5-${GITHUB_RUN_NUMBER}" SoarLite-MC26.3.zip build/libs/SoarLite-GL-8.0.5+mc26.3.jar \
+            --target "$GITHUB_SHA" --prerelease --title "SoarLite GL 8.0.5 · Custom colors & shared wallpaper" \
+            --notes 'Settings → Appearance: custom accent, panel, card and text colors via RGB sliders or HEX with live preview and cancel; wallpaper selection/import, dimming and transparency. Shared aspect-fill wallpaper behind Singleplayer, Multiplayer, Options and other menu controls. Includes SDL input/baseline fixes and a draggable Settings scrollbar for touch. CI checks layout, rendering, appearance persistence and packaged input; in-game/Android behavior unverified. No ViaFabricPlus or Compose. Requires Minecraft 26.3, Fabric API, Loader 0.20.1+, Java 25, OpenGL 3.3. Based on https://github.com/Eatgrapes/SoarClient-fork (MIT).'

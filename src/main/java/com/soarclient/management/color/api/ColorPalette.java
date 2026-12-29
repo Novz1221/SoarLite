@@ -7,6 +7,8 @@ import com.soarclient.libraries.material3.dynamiccolor.DynamicScheme;
 import com.soarclient.libraries.material3.dynamiccolor.MaterialDynamicColors;
 import com.soarclient.libraries.material3.hct.Hct;
 import com.soarclient.libraries.material3.utils.ColorUtils;
+import com.soarclient.gui.appearance.UiAppearance;
+import com.soarclient.gui.appearance.AppearanceConfig.Role;
 
 public class ColorPalette {
 
@@ -27,7 +29,7 @@ public class ColorPalette {
 	}
 
 	public Color getPrimary() {
-		return argbToColor(colors.primary().getArgb(scheme));
+		return UiAppearance.color(Role.ACCENT,argbToColor(colors.primary().getArgb(scheme)));
 	}
 
 	public Color getSecondary() {
@@ -39,7 +41,7 @@ public class ColorPalette {
 	}
 
 	public Color getPrimaryContainer() {
-		return argbToColor(colors.primaryContainer().getArgb(scheme));
+		return UiAppearance.config().customColors() ? UiAppearance.mix(getSurface(),getPrimary(),.22) : argbToColor(colors.primaryContainer().getArgb(scheme));
 	}
 
 	public Color getSecondaryContainer() {
@@ -51,7 +53,7 @@ public class ColorPalette {
 	}
 
 	public Color getOnPrimary() {
-		return argbToColor(colors.onPrimary().getArgb(scheme));
+		return UiAppearance.config().customColors() ? new Color(com.soarclient.gui.appearance.AppearanceConfig.contrast(getPrimary().getRGB()),true) : argbToColor(colors.onPrimary().getArgb(scheme));
 	}
 
 	public Color getOnSecondary() {
@@ -63,7 +65,7 @@ public class ColorPalette {
 	}
 
 	public Color getOnPrimaryContainer() {
-		return argbToColor(colors.onPrimaryContainer().getArgb(scheme));
+		return UiAppearance.color(Role.TEXT,argbToColor(colors.onPrimaryContainer().getArgb(scheme)));
 	}
 
 	public Color getOnSecondaryContainer() {
@@ -91,47 +93,47 @@ public class ColorPalette {
 	}
 
 	public Color getBackground() {
-		return argbToColor(colors.background().getArgb(scheme));
+		return UiAppearance.color(Role.SURFACE,argbToColor(colors.background().getArgb(scheme)));
 	}
 
 	public Color getOnBackground() {
-		return argbToColor(colors.onBackground().getArgb(scheme));
+		return UiAppearance.color(Role.TEXT,argbToColor(colors.onBackground().getArgb(scheme)));
 	}
 
 	public Color getSurface() {
-		return argbToColor(colors.surface().getArgb(scheme));
+		return UiAppearance.color(Role.SURFACE,argbToColor(colors.surface().getArgb(scheme)));
 	}
 
 	public Color getOnSurface() {
-		return argbToColor(colors.onSurface().getArgb(scheme));
+		return UiAppearance.color(Role.TEXT,argbToColor(colors.onSurface().getArgb(scheme)));
 	}
 
 	public Color getSurfaceContainer() {
-		return argbToColor(colors.surfaceContainer().getArgb(scheme));
+		return UiAppearance.color(Role.CARD,argbToColor(colors.surfaceContainer().getArgb(scheme)));
 	}
 
 	public Color getSurfaceVariant() {
-		return argbToColor(colors.surfaceVariant().getArgb(scheme));
+		return UiAppearance.color(Role.CARD,argbToColor(colors.surfaceVariant().getArgb(scheme)));
 	}
 
 	public Color getOnSurfaceVariant() {
-		return argbToColor(colors.onSurfaceVariant().getArgb(scheme));
+		return UiAppearance.color(Role.TEXT,argbToColor(colors.onSurfaceVariant().getArgb(scheme)));
 	}
 
 	public Color getSurfaceContainerHigh() {
-		return argbToColor(colors.surfaceContainerHigh().getArgb(scheme));
+		return UiAppearance.color(Role.CARD,argbToColor(colors.surfaceContainerHigh().getArgb(scheme)));
 	}
 
 	public Color getSurfaceContainerHighest() {
-		return argbToColor(colors.surfaceContainerHighest().getArgb(scheme));
+		return UiAppearance.color(Role.CARD,argbToColor(colors.surfaceContainerHighest().getArgb(scheme)));
 	}
 
 	public Color getSurfaceContainerLow() {
-		return argbToColor(colors.surfaceContainerLow().getArgb(scheme));
+		return UiAppearance.color(Role.SURFACE,argbToColor(colors.surfaceContainerLow().getArgb(scheme)));
 	}
 
 	public Color getSurfaceContainerLowest() {
-		return argbToColor(colors.surfaceContainerLowest().getArgb(scheme));
+		return UiAppearance.color(Role.SURFACE,argbToColor(colors.surfaceContainerLowest().getArgb(scheme)));
 	}
 
 	public Color getSurfaceTint() {

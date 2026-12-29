@@ -16,6 +16,9 @@ import com.mojang.realmsclient.RealmsMainScreen;
 import com.soarclient.Soar;
 import com.soarclient.animation.SimpleAnimation;
 import com.soarclient.gui.api.SimpleSoarGui;
+import com.soarclient.gui.appearance.MenuWallpaper;
+import com.soarclient.gui.appearance.UiAppearance;
+import com.soarclient.gui.appearance.AppearanceConfig;
 import com.soarclient.management.color.api.ColorPalette;
 import com.soarclient.management.config.ConfigType;
 import com.soarclient.management.mod.impl.settings.ModMenuSettings;
@@ -71,15 +74,14 @@ public class MainMenuGui extends SimpleSoarGui {
     }
 
     private void loadBackgroundSettings() {
-        JsonObject config = Soar.getInstance().getConfigManager().getConfig(ConfigType.MOD).getJsonObject();
-        if (config.has("mainmenu.background")) {
-            selectedBackgroundId = config.get("mainmenu.background").getAsString();
-        }
+        selectedBackgroundId = UiAppearance.wallpaperName();
     }
 
     private void saveBackgroundSettings() {
         JsonObject config = Soar.getInstance().getConfigManager().getConfig(ConfigType.MOD).getJsonObject();
         config.addProperty("mainmenu.background", selectedBackgroundId);
+        UiAppearance.config().wallpaper(selectedBackgroundId);
+        UiAppearance.config().save();
         Soar.getInstance().getConfigManager().save(ConfigType.MOD);
     }
 
@@ -210,7 +212,7 @@ public class MainMenuGui extends SimpleSoarGui {
         File backgroundDir = FileLocation.BACKGROUND_DIR;
         if (backgroundDir.exists() && backgroundDir.isDirectory()) {
             File[] backgroundFiles = backgroundDir.listFiles((dir, name) ->
-                name.toLowerCase().endsWith(".png") || name.toLowerCase().endsWith(".jpg"));
+                name.toLowerCase().endsWith(".png") || name.toLowerCase().endsWith(".jpg") || name.toLowerCase().endsWith(".jpeg"));
             if (backgroundFiles != null) {
                 for (File backgroundFile : backgroundFiles) {
                     String backgroundId = backgroundFile.getName();
@@ -392,32 +394,7 @@ public class MainMenuGui extends SimpleSoarGui {
     }
 
     private void drawCustomBackground(ColorPalette palette) {
-        // 计算视差效果
-        float targetParallaxX = (float) (client.mouseHandler.xpos() - client.getWindow().getScreenWidth() / 2) / client.getWindow().getScreenWidth() * parallaxStrength;
-        float targetParallaxY = (float) (client.mouseHandler.ypos() - client.getWindow().getScreenHeight() / 2) / client.getWindow().getScreenHeight() * parallaxStrength;
-
-        parallaxX += (targetParallaxX - parallaxX) * 0.1f;
-        parallaxY += (targetParallaxY - parallaxY) * 0.1f;
-
-        float scaledWidth = client.getWindow().getScreenWidth() * backgroundScale;
-        float scaledHeight = client.getWindow().getScreenHeight() * backgroundScale;
-
-        float offsetX = (scaledWidth - client.getWindow().getScreenWidth()) / 2 - parallaxX;
-        float offsetY = (scaledHeight - client.getWindow().getScreenHeight()) / 2 - parallaxY;
-
-        if (selectedBackgroundId.equals("Background.png")) {
-            Skia.drawImage("Background.png", -offsetX, -offsetY, scaledWidth, scaledHeight);
-        } else {
-            for (BackgroundItem item : backgroundItems) {
-                if (item.backgroundId.equals(selectedBackgroundId) && !item.isDefault) {
-                    if (item.backgroundFile != null && item.backgroundFile.exists()) {
-                        Skia.drawImage(item.backgroundFile, -offsetX, -offsetY, scaledWidth, scaledHeight);
-                        return;
-                    }
-                }
-            }
-            Skia.drawImage("Background.png", -offsetX, -offsetY, scaledWidth, scaledHeight);
-        }
+        MenuWallpaper.draw(client.getWindow().getScreenWidth(),client.getWindow().getScreenHeight());
     }
 
     private void drawLogoIcon() {
@@ -584,8 +561,9 @@ public class MainMenuGui extends SimpleSoarGui {
 
             float radius = 12 * scaleFactor;
 
-            java.awt.Color surface = palette.isDarkMode() ? new java.awt.Color(48, 52, 58) : java.awt.Color.WHITE;
-            java.awt.Color outline = palette.isDarkMode() ? new java.awt.Color(85, 90, 98) : new java.awt.Color(215, 218, 223);
+            java.awt.Color surface = UiAppearance.color(AppearanceConfig.Role.CARD,palette.isDarkMode() ? new java.awt.Color(48,52,58) : java.awt.Color.WHITE);
+            surface = UiAppearance.alpha(surface,UiAppearance.config().cardOpacity());
+            java.awt.Color outline = UiAppearance.color(AppearanceConfig.Role.ACCENT,palette.isDarkMode() ? new java.awt.Color(85,90,98) : new java.awt.Color(215,218,223));
             Skia.drawRoundedRect(x, y, width, height, radius, surface);
             Skia.drawOutline(x, y, width, height, radius, 1, outline);
 
@@ -594,7 +572,7 @@ public class MainMenuGui extends SimpleSoarGui {
                 ColorUtils.applyAlpha(hoverColor, focusAnimation.getValue() * 0.12F));
 
             if (pressAnimation.isPressed()) Skia.drawRoundedRect(x, y, width, height, radius, new java.awt.Color(0, 0, 0, 22));
-            java.awt.Color textColor = palette.isDarkMode() ? java.awt.Color.WHITE : java.awt.Color.BLACK;
+            java.awt.Color textColor = UiAppearance.color(AppearanceConfig.Role.TEXT,palette.isDarkMode() ? java.awt.Color.WHITE : java.awt.Color.BLACK);
 
             float fontSize = 18 * scaleFactor;
             float iconSize = 22 * scaleFactor;

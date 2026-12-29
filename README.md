@@ -2,7 +2,11 @@
 
 OpenGL 3.3 edition for Minecraft 26.3, Java 25, Fabric Loader 0.20.1 and Fabric API. This edition uses native 26.3 networking without ViaFabricPlus. Existing GLFW key bindings reset to SDL defaults; reassign custom keys in settings. Select OpenGL before starting the client. Vulkan is unsupported. Built from [Eatgrapes/SoarClient-fork](https://github.com/Eatgrapes/SoarClient-fork/tree/8353766ae81b7f7419f2e41f44cd34b566f4da8a) under MIT. Run `bash gradlew build` in this checkout. Original project notes follow.
 
-## Minecraft Settings UI (8.0.4)
+## Minecraft Settings UI (8.0.5)
+
+Settings → Appearance provides custom accent, panel, card and text colors (RGB sliders or HEX), light/dark presets, panel/card opacity, wallpaper dimming, image selection and PNG/JPG/JPEG import. Apply keeps a live color preview; Cancel/Esc restores the previous theme. Preferences persist in `soar/config/appearance.properties`. If the Android file chooser is unavailable, copy images into `soar/Background` and cycle the Wallpaper setting.
+
+Wallpaper everywhere replaces menu/list backgrounds in Singleplayer, Multiplayer, Options and other Minecraft menus, behind their existing controls. Images fill the screen without stretching (edges can be cropped). The main menu uses the same selected image; turn Wallpaper everywhere off to retain vanilla backgrounds elsewhere. Settings also has a draggable scrollbar with a wider touch hit area. CI checks all nine categories, scrollbar geometry, color cancellation/persistence, opacity limits and wallpaper aspect ratios. In-game Android touch/rendering still needs manual verification.
 
 8.0.4 fixes the unclickable Settings controls (use Minecraft 26.3's SDL mouse constants), aligns text using baselines rather than top-left coordinates, and shares layout geometry between rendering and hit testing. CI covers scaled control bounds, scrolled/clipped rows and text rendering inside button bounds. These checks do not replace an in-game Android test.
 
@@ -12,7 +16,7 @@ Visual reference: the OneClient settings in [Novz1221/PolyPlus-Lite](https://git
 
 ## Updating from older builds
 
-Remove older SoarLite / SoarClient JARs from the launcher's active instance `mods` folder before installing `SoarLite-GL-8.0.4+mc26.3.jar`. Keep only one Soar client installed. A crash mentioning `MixinLivingEntity` and `@Shadow field swingTime` indicates obsolete mixin bytecode: the current source no longer declares that field. CI checks the packaged class for the removed swing fields; this is not an in-game compatibility test.
+Remove older SoarLite / SoarClient JARs from the launcher's active instance `mods` folder before installing `SoarLite-GL-8.0.5+mc26.3.jar`. Keep only one Soar client installed. A crash mentioning `MixinLivingEntity` and `@Shadow field swingTime` indicates obsolete mixin bytecode: the current source no longer declares that field. CI checks the packaged class for the removed swing fields; this is not an in-game compatibility test.
 
 ## SoarClient-Fork
 - This is not an official SoarClient repository

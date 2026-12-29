@@ -12,6 +12,8 @@
 		"minecraft.client.gui.MixinPackScreen",
 		"minecraft.client.gui.MixinPauseScreen",
 		"minecraft.client.gui.MixinOptionsScreen",
+		"minecraft.client.gui.MixinScreenWallpaper",
+		"minecraft.client.gui.MixinSelectionListWallpaper",
 		"minecraft.client.gui.MixinSplashScreen",
 		"minecraft.client.gui.MixinTitleScreen",
 		"minecraft.client.network.MixinAbstractClientPlayerEntity",
