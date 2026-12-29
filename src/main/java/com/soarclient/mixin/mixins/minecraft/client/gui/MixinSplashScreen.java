@@ -2,7 +2,7 @@ package com.soarclient.mixin.mixins.minecraft.client.gui;
 
 import java.util.Optional;
 import java.util.function.Consumer;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.LoadingOverlay;

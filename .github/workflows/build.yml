@@ -29,11 +29,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
       - run: bash gradlew build --console=plain
       - name: Check mod contents
         run: |
-          jar=build/libs/SoarLite-GL-8.0.0.jar
+          jar=build/libs/SoarLite-GL-8.0.1+mc26.3.jar
           unzip -tq "$jar"
           jar tf "$jar" > entries.txt
           grep 'skia/gl/Canvas.class' entries.txt
@@ -44,6 +44,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "gl-8.0.0-${GITHUB_RUN_NUMBER}" build/libs/SoarLite-GL-8.0.0.jar \
-            --target "$GITHUB_SHA" --prerelease --title "SoarLite GL 8.0.0 · Minecraft 26.2" \
+          zip -0j SoarLite-MC26.3.zip build/libs/SoarLite-GL-8.0.1+mc26.3.jar
+          sha256sum build/libs/*.jar
+          gh release create "gl-8.0.1-${GITHUB_RUN_NUMBER}" SoarLite-MC26.3.zip build/libs/SoarLite-GL-8.0.1+mc26.3.jar \
+            --target "$GITHUB_SHA" --prerelease --title "SoarLite GL 8.0.1 · Minecraft 26.3" \
             --notes 'Fabric API, Java 25, OpenGL 3.3. Renderer tested in Mesa; Android launcher compatibility unverified. Based on https://github.com/Eatgrapes/SoarClient-fork (MIT).'

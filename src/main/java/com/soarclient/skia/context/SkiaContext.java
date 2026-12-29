@@ -1,6 +1,6 @@
 package com.soarclient.skia.context;
 
-import com.mojang.blaze3d.opengl.GlTexture;
+import com.mojang.renderpearl.backend.opengl.GlTexture;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.soarclient.skia.gl.Canvas;
 import java.util.ArrayDeque;
