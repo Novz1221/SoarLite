@@ -115,6 +115,9 @@ public class HomePage extends Page {
     }
 
     @Override
+    public void mousePressed(double mouseX, double mouseY, int button) {}
+
+    @Override
     public void mouseReleased(double mouseX, double mouseY, int button) {
         if (button != InputConstants.MOUSE_BUTTON_LEFT) return;
         for (QuickButton b : buttons) {
