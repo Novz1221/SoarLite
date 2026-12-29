@@ -64,7 +64,7 @@ public abstract class SoarGui extends SimpleSoarGui {
 
 		Skia.save();
 		Skia.setAlpha((int) (inOutAnimation.getValue() * 255));
-		Skia.scale(getX(), getY(), getWidth(), getHeight(), 2 - inOutAnimation.getValue());
+		Skia.scale(getX(), getY(), getWidth(), getHeight(), 1);
 
 		final float borderRadius;
 		if (ModMenuSettings.getInstance().getUiStyleSetting().getOption().equals("win")) {

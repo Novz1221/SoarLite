@@ -63,11 +63,11 @@ public class GuiModMenu extends SoarGui {
 
 	@Override
 	public float getWidth() {
-		return 938;
+		return Math.min(938, client.getWindow().getScreenWidth() - 24);
 	}
 
 	@Override
 	public float getHeight() {
-		return 580;
+		return Math.min(580, client.getWindow().getScreenHeight() - 24);
 	}
 }
