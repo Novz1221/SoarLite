@@ -8,14 +8,14 @@ import java.nio.ByteBuffer;
 import java.nio.FloatBuffer;
 
 final class GLState {
-    private static final int[] CAPS = {GL_DEPTH_TEST, GL_CULL_FACE, GL_SCISSOR_TEST, GL_STENCIL_TEST, GL_BLEND};
+    private static final int[] CAPS = {GL_DEPTH_TEST, GL_CULL_FACE, GL_SCISSOR_TEST, GL_STENCIL_TEST, GL_COLOR_LOGIC_OP, GL_RASTERIZER_DISCARD};
     private static final int[] UNPACK = {GL_UNPACK_ALIGNMENT, GL_UNPACK_SKIP_PIXELS, GL_UNPACK_SKIP_ROWS, GL_UNPACK_ROW_LENGTH};
     private final int[] viewport = new int[4], scissor = new int[4], unpack = new int[4];
     private final boolean[] enabled = new boolean[CAPS.length];
     private final ByteBuffer mask = ByteBuffer.allocateDirect(4);
     private final FloatBuffer blendColor = BufferUtils.createFloatBuffer(4);
     private int fbo, vao, program, buffer, unit, texture, sampler, src, dst, srcA, dstA, eq, eqA, origin, depth, pbo;
-    private boolean depthMask;
+    private boolean depthMask, blendEnabled;
 
     void capture() {
         fbo = glGetInteger(GL_DRAW_FRAMEBUFFER_BINDING);
@@ -25,7 +25,8 @@ final class GLState {
         program = glGetInteger(GL_CURRENT_PROGRAM);
         glGetIntegerv(GL_VIEWPORT, viewport);
         glGetIntegerv(GL_SCISSOR_BOX, scissor);
-        glGetBooleanv(GL_COLOR_WRITEMASK, mask);
+        glGetBooleani_v(GL_COLOR_WRITEMASK, 0, mask);
+        blendEnabled = glIsEnabledi(GL_BLEND, 0);
         glGetFloatv(GL_BLEND_COLOR, blendColor);
         src = glGetInteger(GL_BLEND_SRC_RGB); dst = glGetInteger(GL_BLEND_DST_RGB);
         srcA = glGetInteger(GL_BLEND_SRC_ALPHA); dstA = glGetInteger(GL_BLEND_DST_ALPHA);
@@ -47,8 +48,9 @@ final class GLState {
         for (int key: UNPACK) glPixelStorei(key, key == GL_UNPACK_ALIGNMENT ? 1 : 0);
         for (int cap: CAPS) glDisable(cap);
         glDepthMask(false);
-        glColorMask(true,true,true,true);
-        glEnable(GL_BLEND);
+        // Only our color attachment is writable; leave Minecraft's other MRT slots alone.
+        glColorMaski(0,true,true,true,true);
+        glEnablei(GL_BLEND,0);
         glBlendEquation(GL_FUNC_ADD);
         glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
     }
@@ -63,7 +65,8 @@ final class GLState {
         glUseProgram(program);
         glViewport(viewport[0],viewport[1],viewport[2],viewport[3]);
         glScissor(scissor[0],scissor[1],scissor[2],scissor[3]);
-        glColorMask(mask.get(0)!=0, mask.get(1)!=0, mask.get(2)!=0, mask.get(3)!=0);
+        glColorMaski(0,mask.get(0)!=0, mask.get(1)!=0, mask.get(2)!=0, mask.get(3)!=0);
+        if (blendEnabled) glEnablei(GL_BLEND,0); else glDisablei(GL_BLEND,0);
         glBlendColor(blendColor.get(0),blendColor.get(1),blendColor.get(2),blendColor.get(3));
         glBlendFuncSeparate(src,dst,srcA,dstA);
         glBlendEquationSeparate(eq,eqA);

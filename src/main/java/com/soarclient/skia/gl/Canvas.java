@@ -169,7 +169,7 @@ public final class Canvas {
     private final Deque<State> stack=new ArrayDeque<>();
     private Matrix3x2f matrix=new Matrix3x2f();
     private float alpha=1;
-    private int program,vao,vbo,bound,atlas,penX,penY,row;
+    private int program,vao,vbo,bound,atlas,penX,penY,row,framebuffer;
     private record Key(Typeface face,int glyph,int height) {}
     private record Tile(int x,int y,int w,int h,int dx,int dy) {}
     private final Map<Key,Tile> tiles=new HashMap<>();
@@ -205,6 +205,14 @@ public final class Canvas {
         gl.capture();
         try {
             bound=-1;vertices.clear();stack.clear();clips.clear();matrix.identity();alpha=1;
+            // RenderPearl does not leave the main target bound between passes.
+            // Never draw into whichever GUI/world framebuffer happened to be last.
+            if(framebuffer==0) framebuffer=glGenFramebuffers();
+            glBindFramebuffer(GL_DRAW_FRAMEBUFFER,framebuffer);
+            glFramebufferTexture2D(GL_DRAW_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_TEXTURE_2D,target,0);
+            glDrawBuffer(GL_COLOR_ATTACHMENT0);
+            if(glCheckFramebufferStatus(GL_DRAW_FRAMEBUFFER)!=GL_FRAMEBUFFER_COMPLETE)
+                throw new IllegalStateException("SoarLite UI framebuffer is incomplete");
             while(!retired.isEmpty()) glDeleteTextures(retired.remove());
             if(program==0) init();
             glViewport(0,0,width,height);glUseProgram(program);
@@ -222,6 +230,7 @@ public final class Canvas {
     }
     public void end(){try{flush();}finally{gl.restore();}}
     public void close(){
+        if(framebuffer!=0){glDeleteFramebuffers(framebuffer);framebuffer=0;}
         if(program!=0){
             glDeleteTextures(atlas);glDeleteProgram(program);glDeleteVertexArrays(vao);
             glDeleteBuffers(vbo);program=0;tiles.clear();penX=penY=row=0;

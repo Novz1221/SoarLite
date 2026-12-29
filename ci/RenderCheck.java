@@ -10,6 +10,61 @@ public class RenderCheck {
     static void check(boolean ok, String message) {
         if (!ok) throw new AssertionError(message);
     }
+    static void checkTargetIsolation(Canvas c, int target, int originalFbo) {
+        int other = glGenTextures();
+        glBindTexture(GL_TEXTURE_2D, other);
+        glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA8,320,120,0,GL_RGBA,GL_UNSIGNED_BYTE,new int[320*120]);
+        int otherFbo = glGenFramebuffers();
+        glBindFramebuffer(GL_FRAMEBUFFER, otherFbo);
+        glFramebufferTexture2D(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_TEXTURE_2D,other,0);
+        check(glCheckFramebufferStatus(GL_FRAMEBUFFER)==GL_FRAMEBUFFER_COMPLETE,"sentinel framebuffer");
+        // Indexed MRT state differs deliberately, as it can in Minecraft 26.3.
+        glColorMaski(0,false,true,false,true);
+        glColorMaski(1,true,false,true,false);
+        glDisablei(GL_BLEND,0);
+        glEnablei(GL_BLEND,1);
+        Paint red = new Paint();
+        red.setColor(0xffff0000);
+        // Reuse the same Canvas across target changes and texture reallocations.
+        for (int pass=0;pass<3;pass++) {
+            int destination=pass==1?other:target;
+            int width=pass==2?160:320;
+            if(pass==2) {
+                glBindTexture(GL_TEXTURE_2D,target);
+                glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA8,width,120,0,GL_RGBA,GL_UNSIGNED_BYTE,new int[width*120]);
+            }
+            c.begin(destination,width,120);
+            c.drawRect(Rect.makeXYWH(30,30,30,30),red);
+            c.end();
+            check(glGetInteger(GL_DRAW_FRAMEBUFFER_BINDING)==otherFbo
+                    && glGetInteger(GL_READ_FRAMEBUFFER_BINDING)==otherFbo,"independent framebuffer restore");
+            check(!glIsEnabledi(GL_BLEND,0) && glIsEnabledi(GL_BLEND,1),"indexed blend restore");
+            var mask=org.lwjgl.BufferUtils.createByteBuffer(4);
+            glGetBooleani_v(GL_COLOR_WRITEMASK,0,mask);
+            check(mask.get(0)==0 && mask.get(1)!=0 && mask.get(2)==0 && mask.get(3)!=0,"slot 0 color mask restore");
+            glGetBooleani_v(GL_COLOR_WRITEMASK,1,mask);
+            check(mask.get(0)!=0 && mask.get(1)==0 && mask.get(2)!=0 && mask.get(3)==0,"slot 1 color mask untouched");
+            glBindTexture(GL_TEXTURE_2D,destination);
+            int[] pixels=new int[width*120];
+            glGetTexImage(GL_TEXTURE_2D,0,GL_RGBA,GL_UNSIGNED_BYTE,pixels);
+            check(pixels[75*width+45]==0xff0000ff,"explicit render target, pass "+pass);
+            if(pass==0) {
+                glBindTexture(GL_TEXTURE_2D,other);
+                glGetTexImage(GL_TEXTURE_2D,0,GL_RGBA,GL_UNSIGNED_BYTE,pixels);
+                check(pixels[75*width+45]==0,"unrelated framebuffer must stay untouched");
+            }
+        }
+        glBindFramebuffer(GL_FRAMEBUFFER,originalFbo);
+        glColorMaski(0,true,true,true,true);
+        glColorMaski(1,true,true,true,true);
+        glDisablei(GL_BLEND,1);
+        glBindTexture(GL_TEXTURE_2D,target);
+        glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA8,320,120,0,GL_RGBA,GL_UNSIGNED_BYTE,new int[320*120]);
+        glDeleteFramebuffers(otherFbo);
+        glDeleteTextures(other);
+        check(glGetError()==GL_NO_ERROR,"target isolation GL error");
+        System.out.println("Explicit target, target switching, resize and indexed MRT state checks passed");
+    }
     public static void main(String[] args) throws Exception {
         check(glfwInit(), "GLFW");
         glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE);
@@ -28,6 +83,7 @@ public class RenderCheck {
         glBindFramebuffer(GL_DRAW_FRAMEBUFFER, fbo);
         glFramebufferTexture2D(GL_DRAW_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, target, 0);
         Canvas c = new Canvas();
+        checkTargetIsolation(c,target,fbo);
         Path assets = Path.of("src/main/resources/assets/soar");
         Font font = new Font(new Typeface(Files.readAllBytes(assets.resolve("fonts/Inter-Regular-CJKsc.ttf"))),20);
         Image logo = Image.makeFromEncoded(Files.readAllBytes(assets.resolve("logo.png")));
