@@ -4,6 +4,10 @@ import java.util.Locale;
 
 /** Logical coordinates keep the settings usable at small Minecraft GUI sizes. */
 public record SettingsLayout(float scale, float x, float y, float width, float height) {
+    public static final float ROW_HEIGHT = 58;
+    public record Bounds(float x, float y, float width, float height) {
+        public boolean contains(double mx, double my) { return inside(mx, my, x, y, width, height); }
+    }
     public static SettingsLayout of(int width, int height) {
         float scale = Math.min(1.5f, Math.min(width / 760f, height / 540f));
         scale = Math.max(0.01f, scale);
@@ -15,6 +19,22 @@ public record SettingsLayout(float scale, float x, float y, float width, float h
     public float contentY() { return y + 162; }
     public float contentWidth() { return width - 268; }
     public float contentHeight() { return height - 226; }
+    public double logical(double guiCoordinate) { return guiCoordinate / scale; }
+    public Bounds search() { return new Bounds(x + 16, y + 76, 194, 36); }
+    public Bounds category(int index) { return new Bounds(x + 16, y + 153 + index * 32, 194, 30); }
+    public Bounds done() { return new Bounds(x + width - 116, y + height - 44, 94, 30); }
+    public Bounds tab(int index) { return new Bounds(contentX() + index * 165, y + 140, 165, 22); }
+    public Bounds content() { return new Bounds(contentX(), contentY(), contentWidth() - 10, contentHeight()); }
+    public Bounds row(int index, float scroll) {
+        return new Bounds(contentX(), contentY() + index * ROW_HEIGHT - scroll + 4, contentWidth() - 10, ROW_HEIGHT - 6);
+    }
+    public float sliderX() { return contentX() + contentWidth() - 203; }
+    public float sliderWidth() { return 154; }
+    public int rowAt(double mx, double my, int count, float scroll) {
+        if (!content().contains(mx, my)) return -1;
+        int index = (int) Math.floor((my - contentY() + scroll) / ROW_HEIGHT);
+        return index >= 0 && index < count && row(index, scroll).contains(mx, my) ? index : -1;
+    }
     public static boolean matches(String query, String... terms) {
         String haystack = String.join(" ", terms).toLowerCase(Locale.ROOT);
         for (String word : query.strip().toLowerCase(Locale.ROOT).split("\\s+"))

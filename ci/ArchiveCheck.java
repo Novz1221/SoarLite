@@ -2,9 +2,41 @@ import java.nio.file.*;
 import java.util.zip.*;
 import java.io.*;
 import java.lang.classfile.ClassFile;
+import java.lang.classfile.Instruction;
+import java.lang.classfile.instruction.ConstantInstruction;
+import java.lang.classfile.instruction.InvokeInstruction;
 import java.util.Set;
 
 class ArchiveCheck {
+    static void checkSettingsInput(Path file) throws Exception {
+        String path = "com/soarclient/gui/settings/MinecraftSettingsScreen.class";
+        try (var zip = new ZipFile(file.toFile())) {
+            var entry = zip.getEntry(path);
+            if (entry == null) throw new IOException("Missing Settings screen");
+            try (var input = zip.getInputStream(entry)) {
+                var model = ClassFile.of().parse(input.readAllBytes());
+                int checked = 0;
+                for (var method : model.methods()) {
+                    if (!Set.of("mouseClicked", "mouseDragged", "mouseReleased").contains(method.methodName().stringValue())) continue;
+                    boolean buttonResult = false;
+                    for (var element : method.code().orElseThrow()) {
+                        if (!(element instanceof Instruction)) continue;
+                        if (buttonResult) {
+                            // InputConstants.MOUSE_BUTTON_LEFT is inlined by javac:
+                            // SDL uses 1 for left click, unlike GLFW's 0.
+                            if (!(element instanceof ConstantInstruction constant) || !Integer.valueOf(1).equals(constant.constantValue()))
+                                throw new IOException("Settings uses the wrong native mouse button: " + method.methodName().stringValue());
+                            checked++;
+                            break;
+                        }
+                        if (element instanceof InvokeInstruction invoke && invoke.name().equalsString("button")) buttonResult = true;
+                    }
+                }
+                if (checked != 3) throw new IOException("Missing SDL click/drag/release checks");
+            }
+        }
+        System.out.println("Verified packaged Settings click/drag/release use SDL left button 1");
+    }
     static void checkLivingEntityMixin(Path file) throws Exception {
         String name = "com/soarclient/mixin/mixins/minecraft/entity/MixinLivingEntity.class";
         try (var zip = new ZipFile(file.toFile())) {
@@ -49,6 +81,7 @@ class ArchiveCheck {
         int count = check(Path.of(args[0]));
         if (count < 17) throw new IOException("Missing bundled libraries");
         checkLivingEntityMixin(Path.of(args[0]));
+        checkSettingsInput(Path.of(args[0]));
         System.out.println("Verified Java ZipFile headers and CRCs: " + count + " nested jars");
     }
 }

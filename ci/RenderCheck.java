@@ -1,5 +1,6 @@
 import com.soarclient.skia.gl.Canvas;
 import com.soarclient.skia.gl.Canvas.*;
+import com.soarclient.gui.settings.SettingsText;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import static org.lwjgl.glfw.GLFW.*;
@@ -9,6 +10,30 @@ import org.lwjgl.opengl.GL;
 public class RenderCheck {
     static void check(boolean ok, String message) {
         if (!ok) throw new AssertionError(message);
+    }
+    static void checkSettingsBaseline(Canvas c, int target, Font font) {
+        Paint white=new Paint();
+        Paint blue=new Paint(); blue.setColor(0xff426ce6);
+        c.begin(target,320,120);
+        c.drawRect(Rect.makeWH(320,120),white);
+        c.drawRRect(RRect.makeXYWH(10,10,140,36,7),blue);
+        // The same helper used by MinecraftSettingsScreen, with descenders.
+        SettingsText.baseline(c,"Settings",22,35,font,0xff000000);
+        c.end();
+        glBindTexture(GL_TEXTURE_2D,target);
+        int[] pixels=new int[320*120];
+        glGetTexImage(GL_TEXTURE_2D,0,GL_RGBA,GL_UNSIGNED_BYTE,pixels);
+        int ink=0;
+        for(int y=0;y<120;y++) for(int x=15;x<145;x++) {
+            int p=pixels[(119-y)*320+x];
+            if((p&255)<40 && ((p>>>8)&255)<40 && ((p>>>16)&255)<40) {
+                check(y>=10 && y<46,"settings label must stay inside its clickable button, y="+y);
+                ink++;
+            }
+        }
+        check(ink>20,"settings baseline text rendered");
+        check(glGetError()==GL_NO_ERROR,"settings baseline GL error");
+        System.out.println("Settings baseline text stays within button bounds");
     }
     static void checkTargetIsolation(Canvas c, int target, int originalFbo) {
         int other = glGenTextures();
@@ -112,6 +137,7 @@ public class RenderCheck {
         }
         check(ink>50 && logoPixels>50,"black text and image: ink="+ink+", logo="+logoPixels);
         System.out.println("OpenGL checks passed: "+ink+" dark text pixels, "+logoPixels+" image pixels");
+        checkSettingsBaseline(c,target,font);
         c.close();glDeleteFramebuffers(fbo);glDeleteTextures(target);glfwDestroyWindow(window);glfwTerminate();
     }
 }

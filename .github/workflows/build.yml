@@ -33,7 +33,7 @@ jobs:
       - run: bash gradlew clean build --console=plain
       - name: Check mod contents
         run: |
-          jar=build/libs/SoarLite-GL-8.0.3+mc26.3.jar
+          jar=build/libs/SoarLite-GL-8.0.4+mc26.3.jar
           unzip -tq "$jar"
           java ci/ArchiveCheck.java "$jar"
           jar tf "$jar" > entries.txt
@@ -47,8 +47,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          zip -0j SoarLite-MC26.3.zip build/libs/SoarLite-GL-8.0.3+mc26.3.jar
+          zip -0j SoarLite-MC26.3.zip build/libs/SoarLite-GL-8.0.4+mc26.3.jar
           sha256sum build/libs/*.jar
-          gh release create "gl-8.0.3-${GITHUB_RUN_NUMBER}" SoarLite-MC26.3.zip build/libs/SoarLite-GL-8.0.3+mc26.3.jar \
-            --target "$GITHUB_SHA" --prerelease --title "SoarLite GL 8.0.3 · Minecraft Settings UI" \
-            --notes 'New Minecraft Settings UI: category sidebar, search, controls/mouse tabs, live option controls and Sodium screen integration. Independently implemented using the SoarLite OpenGL renderer, with visual reference to Novz1221/PolyPlus-Lite Settings. No Compose or PolyPlus code bundled. No ViaFabricPlus. Requires Minecraft 26.3, Fabric API, Loader 0.20.1+, Java 25, OpenGL 3.3. CI layout/renderer/archive checks passed; in-game and Android compatibility unverified. Based on https://github.com/Eatgrapes/SoarClient-fork (MIT).'
+          gh release create "gl-8.0.4-${GITHUB_RUN_NUMBER}" SoarLite-MC26.3.zip build/libs/SoarLite-GL-8.0.4+mc26.3.jar \
+            --target "$GITHUB_SHA" --prerelease --title "SoarLite GL 8.0.4 · Settings input & alignment fix" \
+            --notes 'Fix Settings clicks using Minecraft 26.3 SDL mouse constants instead of GLFW button 0. Fix baseline text alignment, center Done, share drawn/clickable control bounds and correct slider hit position. CI checks scaled hit geometry, clipped/scrolling rows and baseline text rendering; in-game/Android behavior unverified. No ViaFabricPlus or Compose. Requires Minecraft 26.3, Fabric API, Loader 0.20.1+, Java 25, OpenGL 3.3. Based on https://github.com/Eatgrapes/SoarClient-fork (MIT).'

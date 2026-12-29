@@ -29,7 +29,7 @@ import net.minecraft.sounds.SoundSource;
 public final class MinecraftSettingsScreen extends Screen {
     private static final String[] CATEGORIES = {"General", "Video", "Audio", "Controls", "Chat", "Accessibility", "Language", "Resource packs"};
     private static final String[] ICONS = {Icon.SETTINGS, Icon.MONITOR, Icon.VOLUME_UP, Icon.KEYBOARD, Icon.CHAT, Icon.ACCESSIBILITY, Icon.LANGUAGE, Icon.FOLDER};
-    private static final float ROW = 58;
+    private static final float ROW = SettingsLayout.ROW_HEIGHT;
     private final Screen parent;
     private final List<Entry> entries = new ArrayList<>();
     private SettingsLayout layout;
@@ -182,7 +182,7 @@ public final class MinecraftSettingsScreen extends Screen {
             Skia.save();
             try {
                 Skia.scale((float) minecraft.getWindow().getGuiScale() * layout.scale());
-                paint(mx / layout.scale(), my / layout.scale());
+                paint(layout.logical(mx), layout.logical(my));
             } finally { Skia.restore(); }
         });
     }
@@ -198,7 +198,7 @@ public final class MinecraftSettingsScreen extends Screen {
         text("Minecraft", x + w - 125, y + 34, 12, muted);
         Skia.drawRect(x, y + 58, w, 1, border);
         Skia.drawRect(x + 226, y + 74, 1, h - 148, border);
-        box(x + 16, y + 76, 194, 36, 8, field);
+        box(layout.search(), 8, field);
         icon(Icon.SEARCH, x + 27, y + 100, muted);
         if (search.isFocused()) Skia.drawOutline(x + 16, y + 76, 194, 36, 8, 1, accent);
         String query = search.getValue();
@@ -208,7 +208,7 @@ public final class MinecraftSettingsScreen extends Screen {
         for (int i = 0; i < CATEGORIES.length; i++) {
             float ry = y + 153 + i * 32;
             boolean active = !searching() && i == category;
-            if (active || SettingsLayout.inside(mx, my, x + 16, ry, 194, 30)) box(x + 16, ry, 194, 30, 7, active ? selected : field);
+            if (active || layout.category(i).contains(mx, my)) box(layout.category(i), 7, active ? selected : field);
             if (focus == i + 1) Skia.drawOutline(x + 16, ry, 194, 30, 7, 1, accent);
             icon(ICONS[i], x + 27, ry + 22, active ? accent : muted);
             text(CATEGORIES[i], x + 55, ry + 21, 12, active ? accent : ink);
@@ -227,11 +227,12 @@ public final class MinecraftSettingsScreen extends Screen {
         Skia.save();
         Skia.clip(cx - 2, layout.contentY(), cw + 4, layout.contentHeight(), 0);
         for (int i = 0; i < shownEntries.size(); i++) {
-            float ry = layout.contentY() + i * ROW - scroll;
+            var row = layout.row(i, scroll);
+            float ry = row.y() - 4;
             if (ry + ROW < layout.contentY() || ry > layout.contentY() + layout.contentHeight()) continue;
             Entry entry = shownEntries.get(i);
-            box(cx, ry + 4, cw - 10, ROW - 6, 10, card);
-            if (focus == 9 + i || SettingsLayout.inside(mx, my, cx, ry + 4, cw - 10, ROW - 6))
+            box(row, 10, card);
+            if (focus == 9 + i || row.contains(mx, my))
                 Skia.drawOutline(cx, ry + 4, cw - 10, ROW - 6, 10, 1, focus == 9 + i ? accent : border);
             entry.paint(cx + 13, ry, cw - 36);
         }
@@ -243,32 +244,35 @@ public final class MinecraftSettingsScreen extends Screen {
             box(cx + cw - 4, layout.contentY() + (layout.contentHeight() - bar) * scroll / max, 3, bar, 2, muted);
         }
         Skia.drawRect(x, y + h - 58, w, 1, border);
-        text("SoarLite 8.0.3  /  Minecraft 26.3", x + 23, y + h - 23, 11, muted);
+        text("SoarLite 8.0.4  /  Minecraft 26.3", x + 23, y + h - 23, 11, muted);
         text("Tab to navigate · Esc to return", cx, y + h - 23, 10, muted);
-        box(x + w - 116, y + h - 44, 94, 30, 8, accent);
+        box(layout.done(), 8, accent);
         if (focus == 9 + shownEntries.size()) Skia.drawOutline(x + w - 118, y + h - 46, 98, 34, 9, 1, ink);
-        text("Done", x + w - 86, y + h - 24, 12, Color.WHITE);
+        var done = layout.done();
+        Skia.drawFullCenteredText("Done", done.x() + done.width() / 2, done.y() + done.height() / 2, Color.WHITE, Fonts.getRegular(12));
     }
 
     @Override public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() != 0) return false;
-        double mx = event.x() / layout.scale(), my = event.y() / layout.scale();
-        float x = layout.x(), y = layout.y();
-        search.setFocused(SettingsLayout.inside(mx, my, x + 16, y + 76, 194, 36));
+        // 26.3 uses SDL button IDs, not GLFW's zero-based button numbers.
+        if (event.button() != InputConstants.MOUSE_BUTTON_LEFT) return false;
+        double mx = layout.logical(event.x()), my = layout.logical(event.y());
+        search.setFocused(layout.search().contains(mx, my));
         if (search.isFocused()) { focus = 0; return true; }
         for (int i = 0; i < CATEGORIES.length; i++)
-            if (SettingsLayout.inside(mx, my, x + 16, y + 153 + i * 32, 194, 30)) { pick(i); return true; }
-        if (SettingsLayout.inside(mx, my, x + layout.width() - 116, y + layout.height() - 44, 94, 30)) { onClose(); return true; }
-        if (!searching() && category == 3 && SettingsLayout.inside(mx, my, layout.contentX(), y + 140, 330, 22)) {
-            inputTab = mx < layout.contentX() + 165 ? 0 : 1; scroll = 0; return true;
+            if (layout.category(i).contains(mx, my)) { pick(i); return true; }
+        if (layout.done().contains(mx, my)) { onClose(); return true; }
+        if (!searching() && category == 3) {
+            for (int i = 0; i < 2; i++) if (layout.tab(i).contains(mx, my)) {
+                inputTab = i; scroll = 0; dragging = null; return true;
+            }
         }
-        if (SettingsLayout.inside(mx, my, layout.contentX(), layout.contentY(), layout.contentWidth() - 10, layout.contentHeight())) {
+        if (layout.content().contains(mx, my)) {
             List<Entry> rows = visibleEntries();
-            int i = (int) ((my - layout.contentY() + scroll) / ROW);
+            int i = layout.rowAt(mx, my, rows.size(), scroll);
             if (i >= 0 && i < rows.size()) {
                 Entry entry = rows.get(i); focus = 9 + i;
-                dragX = layout.contentX() + layout.contentWidth() - 206;
-                dragWidth = 154;
+                dragX = layout.sliderX();
+                dragWidth = layout.sliderWidth();
                 if (entry.slider()) {
                     if (mx >= dragX - 8) { dragging = entry; entry.slide((mx - dragX) / dragWidth); }
                 } else entry.activate(event);
@@ -278,13 +282,14 @@ public final class MinecraftSettingsScreen extends Screen {
         return true;
     }
     @Override public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
-        if (dragging == null) return false;
-        dragging.slide((event.x() / layout.scale() - dragX) / dragWidth); return true;
+        if (dragging == null || event.button() != InputConstants.MOUSE_BUTTON_LEFT) return false;
+        dragging.slide((layout.logical(event.x()) - dragX) / dragWidth); return true;
     }
     @Override public boolean mouseReleased(MouseButtonEvent event) {
-        if (dragging != null) { dragging = null; save(); return true; } return false;
+        if (dragging != null && event.button() == InputConstants.MOUSE_BUTTON_LEFT) { dragging = null; save(); return true; } return false;
     }
     @Override public boolean mouseScrolled(double mx, double my, double horizontal, double vertical) {
+        if (!layout.content().contains(layout.logical(mx), layout.logical(my))) return false;
         scroll = (float) Math.clamp(scroll - vertical * 32, 0, maxScroll()); return true;
     }
     @Override public boolean keyPressed(KeyEvent event) {
@@ -354,16 +359,18 @@ public final class MinecraftSettingsScreen extends Screen {
         private OptionInstance.SliderableValueSet<T> range() { return (OptionInstance.SliderableValueSet<T>) option.values(); }
         @Override double fraction() { return slider() ? Math.clamp(range().toSliderValue(option.get()), 0, 1) : 0; }
         @Override void slide(double value) {
+            if (!widget.active) return;
             option.set(range().fromSliderValue(Math.clamp(value, 0, 1))); refresh(); changed = true;
         }
         @Override void activate(net.minecraft.client.input.InputWithModifiers event) {
+            if (!widget.active) return;
             if (widget instanceof CycleButton<?> button) { button.onPress(event); changed = true; }
         }
         @Override void paint(float x, float y, float w) {
             String description = searching() ? CATEGORIES[category] + " / " + section : section;
             text(Skia.getLimitText(label, Fonts.getMedium(12), w - 190), x, y + 24, 12, ink);
             text(description, x, y + 42, 10, muted);
-            float controlX = x + w - 180;
+            float controlX = layout.sliderX();
             if (option.get() instanceof Boolean on) {
                 text(on ? "On" : "Off", x + w - 82, y + 34, 11, muted);
                 box(x + w - 43, y + 18, 36, 20, 10, on ? accent : field);
@@ -381,7 +388,17 @@ public final class MinecraftSettingsScreen extends Screen {
         }
     }
     private static Color color(int argb) { return new Color(argb, true); }
+    private static void box(SettingsLayout.Bounds b, float r, Color color) { box(b.x(), b.y(), b.width(), b.height(), r, color); }
     private static void box(float x, float y, float w, float h, float r, Color color) { Skia.drawRoundedRect(x, y, w, h, r, color); }
-    private static void text(String s, float x, float y, float size, Color color) { Skia.drawText(s, x, y, color, Fonts.getRegular(size)); }
-    private static void icon(String s, float x, float y, Color color) { Skia.drawText(s, x, y, color, Fonts.getIcon(18)); }
+    // All positions in this screen are baselines. Skia.drawText uses top-left
+    // bounds, which shifts labels below their clickable rectangles.
+    private static void text(String s, float x, float baseline, float size, Color color) {
+        baselineText(s, x, baseline, Fonts.getRegular(size), color);
+    }
+    private static void icon(String s, float x, float baseline, Color color) {
+        baselineText(s, x, baseline, Fonts.getIcon(18), color);
+    }
+    private static void baselineText(String s, float x, float baseline, com.soarclient.skia.gl.Canvas.Font font, Color color) {
+        SettingsText.baseline(Skia.getCanvas(), s, x, baseline, font, color.getRGB());
+    }
 }
