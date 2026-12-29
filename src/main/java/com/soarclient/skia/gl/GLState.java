@@ -32,7 +32,7 @@ final class GLState {
         sampler = glGetInteger(GL_SAMPLER_BINDING);
         if (GL.getCapabilities().GL_ARB_clip_control) {
             origin = glGetInteger(GL_CLIP_ORIGIN); depth = glGetInteger(GL_CLIP_DEPTH_MODE);
-            glClipControl(GL_LOWER_LEFT, GL_NEGATIVE_ONE_TO_ONE);
+            glClipControl(org.lwjgl.opengl.ARBClipControl.GL_LOWER_LEFT, GL_NEGATIVE_ONE_TO_ONE);
         }
         glBindSampler(0,0);
         glBindBuffer(GL_PIXEL_UNPACK_BUFFER,0);

@@ -455,7 +455,7 @@ public class MusicInfoMod extends SimpleHUDMod {
             this.alpha = 1.0f;
             this.size = 1.0f + random.nextFloat() * 1.5f;
 
-            if (albumBitmap != null && !albumBitmap.isEmpty()) {
+            if (albumBitmap != null && albumBitmap.getWidth() > 0 && albumBitmap.getHeight() > 0) {
                 int randomX = random.nextInt(albumBitmap.getWidth());
                 int randomY = random.nextInt(albumBitmap.getHeight());
                 this.color = new Color(albumBitmap.getColor(randomX, randomY), true);
