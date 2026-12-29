@@ -18,7 +18,7 @@ public class SimpleDesign extends HUDDesign {
 	public void drawBackground(float x, float y, float width, float height, float radius) {
 		
 		
-		Skia.drawRoundedRect(x, y, width, height, radius, Color.WHITE);
+		Skia.drawRoundedRect(x, y, width, height, radius, Color.BLACK);
 	}
 
 	@Override
@@ -28,11 +28,11 @@ public class SimpleDesign extends HUDDesign {
 
 	@Override
 	public Color getTextColor() {
-		return Color.BLACK;
+		return Color.WHITE;
 	}
 
 	@Override
 	public Color getOnTextColor() {
-		return Color.WHITE;
+		return Color.BLACK;
 	}
 }

@@ -95,22 +95,18 @@ public class ColorPalette {
 	}
 
 	public Color getOnBackground() {
-        if (!dark) return Color.BLACK;
 		return argbToColor(colors.onBackground().getArgb(scheme));
 	}
 
 	public Color getSurface() {
-        if (!dark) return Color.WHITE;
 		return argbToColor(colors.surface().getArgb(scheme));
 	}
 
 	public Color getOnSurface() {
-        if (!dark) return Color.BLACK;
 		return argbToColor(colors.onSurface().getArgb(scheme));
 	}
 
 	public Color getSurfaceContainer() {
-        if (!dark) return Color.WHITE;
 		return argbToColor(colors.surfaceContainer().getArgb(scheme));
 	}
 
@@ -119,7 +115,6 @@ public class ColorPalette {
 	}
 
 	public Color getOnSurfaceVariant() {
-        if (!dark) return Color.BLACK;
 		return argbToColor(colors.onSurfaceVariant().getArgb(scheme));
 	}
 
@@ -136,7 +131,6 @@ public class ColorPalette {
 	}
 
 	public Color getSurfaceContainerLowest() {
-        if (!dark) return Color.WHITE;
 		return argbToColor(colors.surfaceContainerLowest().getArgb(scheme));
 	}
 

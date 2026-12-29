@@ -3,6 +3,7 @@ package com.soarclient;
 import com.soarclient.animation.Delta;
 import com.soarclient.event.EventBus;
 import com.soarclient.event.server.PacketHandler;
+import com.soarclient.gui.SoarMenuButton;
 import com.soarclient.management.cape.CapeManager;
 import com.soarclient.management.color.ColorManager;
 import com.soarclient.management.config.ConfigManager;
@@ -59,6 +60,7 @@ public class Soar {
         EventBus.getInstance().register(new SoarHandler());
         EventBus.getInstance().register(new PacketHandler());
         EventBus.getInstance().register(new Delta());
+        SoarMenuButton.register();
     }
 
     public void close() {

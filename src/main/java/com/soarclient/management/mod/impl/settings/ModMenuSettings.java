@@ -161,6 +161,10 @@ public class ModMenuSettings extends Mod {
         return darkModeSetting;
     }
 
+    public KeybindSetting getKeybindSetting() {
+        return keybindSetting;
+    }
+
     public HctColorSetting getHctColorSetting() {
         return hctColorSetting;
     }
@@ -178,6 +182,9 @@ public class ModMenuSettings extends Mod {
     }
 
     public Screen getModMenu() {
+        if (modMenu == null) {
+            modMenu = new GuiModMenu().build();
+        }
         return modMenu;
     }
 }

@@ -49,6 +49,7 @@ public class MainMenuGui extends SimpleSoarGui {
     private static boolean showBackgroundWindow = false;
     private static Switch darkModeSwitch;
     private Button exitCustomizationButton;
+    private MainMenuButton modMenuButton;
     private Button exitBackgroundButton;
     private IconButton addBackgroundButton;
     private List<BackgroundItem> backgroundItems = new ArrayList<>();
@@ -116,6 +117,10 @@ public class MainMenuGui extends SimpleSoarGui {
             centerX - buttonWidth / 2, centerY + (120 * scaleFactor), buttonWidth, scaleFactor, () -> {
             client.stop();
         }));
+
+        modMenuButton = new MainMenuButton("Soar Menu", Icon.SETTINGS,
+            centerX - buttonWidth / 2, centerY + (180 * scaleFactor), buttonWidth, scaleFactor,
+            com.soarclient.gui.SoarMenuButton::openMenu);
 
         float buttonSize = 40 * scaleFactor;
         float buttonSpacing = 10 * scaleFactor;
@@ -580,15 +585,17 @@ public class MainMenuGui extends SimpleSoarGui {
 
             float radius = 12 * scaleFactor;
 
-            Skia.drawRoundedRect(x, y, width, height, radius, java.awt.Color.WHITE);
-            Skia.drawOutline(x, y, width, height, radius, 1, new java.awt.Color(215, 218, 223));
+            java.awt.Color surface = palette.isDarkMode() ? new java.awt.Color(48, 52, 58) : java.awt.Color.WHITE;
+            java.awt.Color outline = palette.isDarkMode() ? new java.awt.Color(85, 90, 98) : new java.awt.Color(215, 218, 223);
+            Skia.drawRoundedRect(x, y, width, height, radius, surface);
+            Skia.drawOutline(x, y, width, height, radius, 1, outline);
 
-            java.awt.Color hoverColor = java.awt.Color.BLACK;
+            java.awt.Color hoverColor = palette.isDarkMode() ? java.awt.Color.WHITE : java.awt.Color.BLACK;
             Skia.drawRoundedRect(x, y, width, height, radius,
                 ColorUtils.applyAlpha(hoverColor, focusAnimation.getValue() * 0.12F));
 
             if (pressAnimation.isPressed()) Skia.drawRoundedRect(x, y, width, height, radius, new java.awt.Color(0, 0, 0, 22));
-            java.awt.Color textColor = java.awt.Color.BLACK;
+            java.awt.Color textColor = palette.isDarkMode() ? java.awt.Color.WHITE : java.awt.Color.BLACK;
 
             float fontSize = 18 * scaleFactor;
             float iconSize = 22 * scaleFactor;
