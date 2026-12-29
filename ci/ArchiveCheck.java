@@ -1,8 +1,29 @@
 import java.nio.file.*;
 import java.util.zip.*;
 import java.io.*;
+import java.lang.classfile.ClassFile;
+import java.util.Set;
 
 class ArchiveCheck {
+    static void checkLivingEntityMixin(Path file) throws Exception {
+        String name = "com/soarclient/mixin/mixins/minecraft/entity/MixinLivingEntity.class";
+        try (var zip = new ZipFile(file.toFile())) {
+            var entry = zip.getEntry(name);
+            if (entry == null) throw new IOException("Missing " + name);
+            try (var input = zip.getInputStream(entry)) {
+                var model = ClassFile.of().parse(input.readAllBytes());
+                var obsolete = Set.of("swingTime", "swinging", "swingingArm");
+                for (var field : model.fields()) {
+                    if (obsolete.contains(field.fieldName().stringValue()))
+                        throw new IOException("Obsolete pre-26.3 LivingEntity field in built JAR: " + field.fieldName().stringValue());
+                }
+                if (model.fields().stream().noneMatch(field -> field.fieldName().equalsString("noJumpDelay")
+                        && field.fieldType().equalsString("I")))
+                    throw new IOException("Unexpected LivingEntity mixin in built JAR");
+            }
+        }
+        System.out.println("Verified built LivingEntity mixin has no obsolete swing fields");
+    }
     static int check(Path file) throws Exception {
         int count = 0;
         try (var zip = new ZipFile(file.toFile())) {
@@ -27,6 +48,7 @@ class ArchiveCheck {
     public static void main(String[] args) throws Exception {
         int count = check(Path.of(args[0]));
         if (count < 17) throw new IOException("Missing bundled libraries");
+        checkLivingEntityMixin(Path.of(args[0]));
         System.out.println("Verified Java ZipFile headers and CRCs: " + count + " nested jars");
     }
 }

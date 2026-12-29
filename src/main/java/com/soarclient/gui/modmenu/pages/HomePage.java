@@ -89,7 +89,7 @@ public class HomePage extends Page {
                 dark ? Color.WHITE : Color.BLACK, Fonts.getRegular(15));
         }
 
-        Skia.drawText("SoarLite GL 8.0.1 · MC 26.3 · OpenGL", cardX, tipsY - 28,
+        Skia.drawText("SoarLite GL 8.0.2 · MC 26.3 · OpenGL", cardX, tipsY - 28,
             palette.getOnSurfaceVariant(), Fonts.getRegular(12));
 
         LocalPlayer player = Minecraft.getInstance().player;
