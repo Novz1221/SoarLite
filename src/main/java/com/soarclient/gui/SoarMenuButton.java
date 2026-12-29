@@ -49,7 +49,7 @@ public final class SoarMenuButton {
     }
 
     private static boolean inMenu() {
-        var screen = client.gui.getScreen();
+        var screen = client.gui.screen();
         return screen instanceof MainMenuGui || screen.getClass().getSimpleName().contains("ModMenu")
             || screen.getClass().getSimpleName().contains("GuiModMenu");
     }
