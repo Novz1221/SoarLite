@@ -11,4 +11,6 @@ for name in lwjgl lwjgl-stb lwjgl-glfw lwjgl-opengl; do
 done
 curl -fsSL --retry 3 "$base/joml/joml/1.10.8/joml-1.10.8.jar" -o "$dir/joml.jar"
 javac -cp "$dir/*" -d "$dir" src/main/java/com/soarclient/skia/gl/*.java ci/RenderCheck.java
+javac -d "$dir" src/main/java/com/soarclient/gui/settings/SettingsLayout.java ci/SettingsCheck.java
+java -cp "$dir" SettingsCheck
 LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a java --enable-native-access=ALL-UNNAMED -cp "$dir:$dir/*" RenderCheck

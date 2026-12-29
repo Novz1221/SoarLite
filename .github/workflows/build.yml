@@ -33,20 +33,22 @@ jobs:
       - run: bash gradlew clean build --console=plain
       - name: Check mod contents
         run: |
-          jar=build/libs/SoarLite-GL-8.0.2+mc26.3.jar
+          jar=build/libs/SoarLite-GL-8.0.3+mc26.3.jar
           unzip -tq "$jar"
           java ci/ArchiveCheck.java "$jar"
           jar tf "$jar" > entries.txt
           grep 'skia/gl/Canvas.class' entries.txt
           grep 'fabric.mod.json' entries.txt
+          grep 'gui/settings/MinecraftSettingsScreen.class' entries.txt
+          grep 'minecraft/client/gui/MixinOptionsScreen.class' entries.txt
           if grep -Ei 'skija|viafabricplus|viaversion' entries.txt; then exit 1; fi
           du -h "$jar"
       - name: Save tested build to private repository
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          zip -0j SoarLite-MC26.3.zip build/libs/SoarLite-GL-8.0.2+mc26.3.jar
+          zip -0j SoarLite-MC26.3.zip build/libs/SoarLite-GL-8.0.3+mc26.3.jar
           sha256sum build/libs/*.jar
-          gh release create "gl-8.0.2-${GITHUB_RUN_NUMBER}" SoarLite-MC26.3.zip build/libs/SoarLite-GL-8.0.2+mc26.3.jar \
-            --target "$GITHUB_SHA" --prerelease --title "SoarLite GL 8.0.2 · Minecraft 26.3" \
-            --notes 'No ViaFabricPlus. Fabric API for 26.3, Loader 0.20.1+, Java 25, OpenGL 3.3. Renderer tested in Mesa; Android launcher compatibility unverified. Based on https://github.com/Eatgrapes/SoarClient-fork (MIT).'
+          gh release create "gl-8.0.3-${GITHUB_RUN_NUMBER}" SoarLite-MC26.3.zip build/libs/SoarLite-GL-8.0.3+mc26.3.jar \
+            --target "$GITHUB_SHA" --prerelease --title "SoarLite GL 8.0.3 · Minecraft Settings UI" \
+            --notes 'New Minecraft Settings UI: category sidebar, search, controls/mouse tabs, live option controls and Sodium screen integration. Independently implemented using the SoarLite OpenGL renderer, with visual reference to Novz1221/PolyPlus-Lite Settings. No Compose or PolyPlus code bundled. No ViaFabricPlus. Requires Minecraft 26.3, Fabric API, Loader 0.20.1+, Java 25, OpenGL 3.3. CI layout/renderer/archive checks passed; in-game and Android compatibility unverified. Based on https://github.com/Eatgrapes/SoarClient-fork (MIT).'

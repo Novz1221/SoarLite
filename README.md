@@ -2,9 +2,15 @@
 
 OpenGL 3.3 edition for Minecraft 26.3, Java 25, Fabric Loader 0.20.1 and Fabric API. This edition uses native 26.3 networking without ViaFabricPlus. Existing GLFW key bindings reset to SDL defaults; reassign custom keys in settings. Select OpenGL before starting the client. Vulkan is unsupported. Built from [Eatgrapes/SoarClient-fork](https://github.com/Eatgrapes/SoarClient-fork/tree/8353766ae81b7f7419f2e41f44cd34b566f4da8a) under MIT. Run `bash gradlew build` in this checkout. Original project notes follow.
 
-## Updating to 8.0.2
+## Minecraft Settings UI (8.0.3)
 
-Remove older SoarLite / SoarClient JARs from the launcher's active instance `mods` folder before installing `SoarLite-GL-8.0.2+mc26.3.jar`. Keep only one Soar client installed. A crash mentioning `MixinLivingEntity` and `@Shadow field swingTime` indicates obsolete mixin bytecode: the current source no longer declares that field. CI checks the packaged class for the removed swing fields; this is not an in-game compatibility test.
+The Minecraft Options button in the main menu and pause menu opens SoarLite's native OpenGL settings UI. It includes category navigation, cross-category search, Controls/Mouse tabs, live toggles/sliders, keyboard navigation, scrolling and saving to Minecraft's own options. Video settings delegate to Sodium when installed. Language, key bindings and resource pack management open their full Minecraft screens and return to Settings. General → All Minecraft settings provides the original screen for additional options and mod integrations.
+
+Visual reference: the OneClient settings in [Novz1221/PolyPlus-Lite](https://github.com/Novz1221/PolyPlus-Lite). This is an independent Java/OpenGL implementation, not a port of its GPL Kotlin/Compose source or assets. Layout and renderer checks run in GitHub Actions; pixel-perfect parity and in-game/Android behavior have not been verified.
+
+## Updating from older builds
+
+Remove older SoarLite / SoarClient JARs from the launcher's active instance `mods` folder before installing `SoarLite-GL-8.0.3+mc26.3.jar`. Keep only one Soar client installed. A crash mentioning `MixinLivingEntity` and `@Shadow field swingTime` indicates obsolete mixin bytecode: the current source no longer declares that field. CI checks the packaged class for the removed swing fields; this is not an in-game compatibility test.
 
 ## SoarClient-Fork
 - This is not an official SoarClient repository
