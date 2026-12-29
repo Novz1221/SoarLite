@@ -96,7 +96,7 @@ public class SettingsPage extends Page {
 			Color backgroundColor = isHovered ? palette.getSurfaceContainer() : palette.getSurface();
 			Skia.drawRoundedRect(x + leftMargin, itemY, itemWidth, itemHeight, borderRadius, backgroundColor);
 
-			Skia.drawFullCenteredText(m.getIcon(), x + leftMargin + 30, itemY + (itemHeight / 2), palette.getOnSurface(), Fonts.getIcon(28));
+			Skia.drawFullCenteredText(safeIcon(m), x + leftMargin + 30, itemY + (itemHeight / 2), palette.getOnSurface(), Fonts.getIcon(28));
 			Skia.drawText(I18n.get(m.getName()), x + leftMargin + 52, itemY + 14, palette.getOnSurface(), Fonts.getRegular(16));
 			Skia.drawText(I18n.get(m.getDescription()), x + leftMargin + 52, itemY + 31, palette.getOnSurfaceVariant(), Fonts.getRegular(13));
 			Skia.drawHeightCenteredText(">", x + width - 54, itemY + (itemHeight / 2), palette.getOnSurface(), Fonts.getRegular(20));
@@ -173,6 +173,14 @@ public class SettingsPage extends Page {
 	@Override
 	public void onClosed() {
 		this.setTransition(new RightLeftTransition(true));
+	}
+
+	private static String safeIcon(Mod m) {
+		try {
+			return m.getIcon();
+		} catch (RuntimeException e) {
+			return m.getStaticIcon();
+		}
 	}
 
 	private static class Item {

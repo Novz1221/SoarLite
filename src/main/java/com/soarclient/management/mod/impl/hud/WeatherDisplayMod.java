@@ -26,6 +26,7 @@ public class WeatherDisplayMod extends SimpleHUDMod {
 		String prefix = "Weather: ";
 		ClientLevel world = client.level;
 		LocalPlayer player = client.player;
+		if (world == null || player == null) return prefix + "--";
 		BlockPos playerPos = player.blockPosition();
 		Holder<Biome> biomeEntry = world.getBiome(playerPos);
 
@@ -49,6 +50,7 @@ public class WeatherDisplayMod extends SimpleHUDMod {
 
 		ClientLevel world = client.level;
 		LocalPlayer player = client.player;
+		if (world == null || player == null) return Icon.SUNNY;
 		BlockPos playerPos = player.blockPosition();
 		Holder<Biome> biomeEntry = world.getBiome(playerPos);
 

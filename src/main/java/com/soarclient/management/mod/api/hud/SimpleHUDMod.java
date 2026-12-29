@@ -18,6 +18,7 @@ public abstract class SimpleHUDMod extends HUDMod {
 	}
 
 	protected void draw() {
+		if (client.player == null) return;
 
 		float fontSize = 9;
 		float iconSize = 10.5F;

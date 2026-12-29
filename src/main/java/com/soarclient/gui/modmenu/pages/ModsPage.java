@@ -180,7 +180,7 @@ public class ModsPage extends Page {
                 Skia.drawRoundedRect(itemX, itemY, itemWidth, totalItemHeight, 8, ColorUtils.applyAlpha(palette.getOnSurface(), 0.05f));
             }
 
-            Skia.drawFullCenteredText(m.getIcon(), itemX + (itemWidth / 2f), itemY + (itemHeight / 2f), palette.getOnSurfaceVariant(), Fonts.getIcon(50));
+            Skia.drawFullCenteredText(iconOf(m), itemX + (itemWidth / 2f), itemY + (itemHeight / 2f), palette.getOnSurfaceVariant(), Fonts.getIcon(50));
 
             Color footerColor = m.isEnabled() ? palette.getPrimary() : palette.getSurfaceContainerHighest();
             Color footerTextColor = m.isEnabled() ? palette.getOnPrimary() : palette.getOnSurfaceVariant();
@@ -259,7 +259,7 @@ public class ModsPage extends Page {
             Skia.restore();
 
             Skia.drawFullCenteredText(I18n.get(m.getName()), itemX + (itemWidth / 2f), itemY + itemHeight + (footerHeight / 2f), palette.getOnSurfaceVariant(), Fonts.getRegular(16));
-            Skia.drawFullCenteredText(m.getIcon(), itemX + (itemWidth / 2f), itemY + (itemHeight / 2f), palette.getOnSurfaceVariant(), Fonts.getIcon(68));
+            Skia.drawFullCenteredText(iconOf(m), itemX + (itemWidth / 2f), itemY + (itemHeight / 2f), palette.getOnSurfaceVariant(), Fonts.getIcon(68));
 
             currentX += itemWidth + 32;
             if ((i + 1) % columnCount == 0) {
@@ -415,6 +415,14 @@ public class ModsPage extends Page {
     @Override
     public void onClosed() {
         this.setTransition(new RightLeftTransition(true));
+    }
+
+    private static String iconOf(Mod m) {
+        try {
+            return m.getIcon();
+        } catch (RuntimeException e) {
+            return m.getStaticIcon();
+        }
     }
 
     private static class Item {

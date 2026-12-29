@@ -72,6 +72,10 @@ public class Mod {
 		return icon;
 	}
 
+	public String getStaticIcon() {
+		return icon;
+	}
+
 	public boolean isMovable() {
 		return movable;
 	}
