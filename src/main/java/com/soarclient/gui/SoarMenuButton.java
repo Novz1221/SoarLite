@@ -18,31 +18,40 @@ import net.minecraft.client.Minecraft;
 public final class SoarMenuButton {
 
     public final EventBus.EventListener<RenderSkiaEvent> onRenderSkia = event -> {
-        if (client.screen != null) return;
+        if (inMenu()) return;
         updateBounds();
         draw();
     };
 
     public final EventBus.EventListener<ClientTickEvent> onClientTick = event -> {
+        if (inMenu()) {
+            hovered = false;
+            down = false;
+            return;
+        }
         double mx = client.mouseHandler.xpos();
         double my = client.mouseHandler.ypos();
-        hovered = client.screen == null && MouseUtils.isInside(mx, my, x, y, size, size);
-        if (hovered && InputConstants.isKeyDown(client.getWindow(), InputConstants.MOUSE_BUTTON_LEFT)
-                && !wasDown) {
-            openMenu();
-        }
-        wasDown = hovered && InputConstants.isKeyDown(client.getWindow(), InputConstants.MOUSE_BUTTON_LEFT);
+        hovered = MouseUtils.isInside(mx, my, x, y, size, size);
+        boolean pressed = hovered && InputConstants.isKeyDown(InputConstants.MOUSE_BUTTON_LEFT);
+        if (pressed && !down) openMenu();
+        down = pressed;
     };
 
     private static final Minecraft client = Minecraft.getInstance();
     private static final SoarMenuButton INSTANCE = new SoarMenuButton();
     private static float x, y, size;
-    private static boolean hovered, wasDown;
+    private static boolean hovered, down;
 
     private SoarMenuButton() {}
 
     public static void register() {
         EventBus.getInstance().register(INSTANCE);
+    }
+
+    private static boolean inMenu() {
+        var screen = client.gui.getScreen();
+        return screen instanceof MainMenuGui || screen.getClass().getSimpleName().contains("ModMenu")
+            || screen.getClass().getSimpleName().contains("GuiModMenu");
     }
 
     private static void updateBounds() {
