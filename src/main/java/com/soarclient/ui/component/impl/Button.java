@@ -40,11 +40,11 @@ public class Button extends Component {
         boolean dark = ModMenuSettings.getInstance().getDarkModeSetting().isEnabled();
         int shade = dark ? (pressAnimation.isPressed() ? 52 : hovered ? 68 : 60) : (pressAnimation.isPressed() ? 222 : hovered ? 241 : 255);
         int border = dark ? 90 : 210;
-        Color text = dark ? Color.WHITE : Color.BLACK;
+        Color textColor = dark ? Color.WHITE : Color.BLACK;
         Skia.drawRoundedRect(x, y, width, height, 10, new Color(shade, shade, shade));
         Skia.drawOutline(x, y, width, height, 10, 1f, new Color(border, border, border));
         var font = Fonts.getRegular(16);
-        Skia.drawFullCenteredText(Skia.getLimitText(I18n.get(text), font, width - 12), x + width/2, y + height/2, text, font);
+        Skia.drawFullCenteredText(Skia.getLimitText(I18n.get(text), font, width - 12), x + width/2, y + height/2, textColor, font);
     }
 
 	@Override
