@@ -9,6 +9,7 @@ import com.soarclient.gui.edithud.GuiEditHUD;
 import com.soarclient.management.color.api.ColorPalette;
 import com.soarclient.management.mod.impl.settings.ModMenuSettings;
 import com.soarclient.skia.Skia;
+import com.soarclient.skia.gl.Canvas.Font;
 import com.soarclient.skia.font.Fonts;
 import com.soarclient.skia.font.Icon;
 import com.soarclient.utils.language.I18n;
