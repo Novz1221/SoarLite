@@ -1,6 +1,6 @@
 # SoarLite GL
 
-OpenGL 3.3 edition for Minecraft 26.3, Java 25, Fabric Loader 0.20.1 and Fabric API. Select OpenGL before starting the client. Vulkan is unsupported. Built from [Eatgrapes/SoarClient-fork](https://github.com/Eatgrapes/SoarClient-fork/tree/8353766ae81b7f7419f2e41f44cd34b566f4da8a) under MIT. Run `bash gradlew build` in this checkout. Original project notes follow.
+OpenGL 3.3 edition for Minecraft 26.3, Java 25, Fabric Loader 0.20.1 and Fabric API. This edition uses native 26.3 networking without ViaFabricPlus. Existing GLFW key bindings reset to SDL defaults; reassign custom keys in settings. Select OpenGL before starting the client. Vulkan is unsupported. Built from [Eatgrapes/SoarClient-fork](https://github.com/Eatgrapes/SoarClient-fork/tree/8353766ae81b7f7419f2e41f44cd34b566f4da8a) under MIT. Run `bash gradlew build` in this checkout. Original project notes follow.
 
 ## SoarClient-Fork
 - This is not an official SoarClient repository

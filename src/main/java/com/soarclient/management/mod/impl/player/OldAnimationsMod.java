@@ -4,16 +4,10 @@ import com.soarclient.management.mod.Mod;
 import com.soarclient.management.mod.ModCategory;
 import com.soarclient.management.mod.settings.impl.BooleanSetting;
 import com.soarclient.skia.font.Icon;
-import com.viaversion.viafabricplus.ViaFabricPlus;
-import com.viaversion.viaversion.api.protocol.version.ProtocolVersion;
 
 public class OldAnimationsMod extends Mod {
 
 	private static OldAnimationsMod instance;
-	private BooleanSetting oldBreakingSetting = new BooleanSetting("setting.oldbreaking",
-			"setting.oldbreaking.description", Icon.SWORDS, this, true);
-	private BooleanSetting disableAttackCooldownSetting = new BooleanSetting("setting.disableattackcooldown",
-			"setting.disableattackcooldown.description", Icon.SCHEDULE, this, true);
 	private BooleanSetting oldPvPSoundsSetting = new BooleanSetting("setting.oldpvpsounds",
 			"setting.oldpvpsounds.description", Icon.SPEAKER, this, true);
 	private BooleanSetting disableHeartFlashSetting = new BooleanSetting("setting.disableheartflash",
@@ -33,31 +27,19 @@ public class OldAnimationsMod extends Mod {
 		return instance;
 	}
 
-	public boolean isOldBreaking() {
-		return isv1_8() && oldBreakingSetting.isEnabled();
-	}
-	
-	public boolean isDisableAttackCooldown() {
-		return isv1_8() && disableAttackCooldownSetting.isEnabled();
-	}
-	
 	public boolean isOldPvPSounds() {
-		return isv1_8() && oldPvPSoundsSetting.isEnabled();
+		return oldPvPSoundsSetting.isEnabled();
 	}
 	
 	public boolean isDisableHeartFlash() {
-		return isv1_8() && disableHeartFlashSetting.isEnabled();
+		return disableHeartFlashSetting.isEnabled();
 	}
 	
 	public boolean isOldRod() {
-		return isv1_8() && oldRodSetting.isEnabled();
+		return oldRodSetting.isEnabled();
 	}
 	
 	public boolean isOldBow() {
-		return isv1_8() && oldBowSetting.isEnabled();
-	}
-	
-	private boolean isv1_8() {
-		return ViaFabricPlus.api().targetVersion().equals(ProtocolVersion.v1_8);
+		return oldBowSetting.isEnabled();
 	}
 }

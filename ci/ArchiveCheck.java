@@ -26,7 +26,7 @@ class ArchiveCheck {
     }
     public static void main(String[] args) throws Exception {
         int count = check(Path.of(args[0]));
-        if (count < 18) throw new IOException("Missing bundled libraries");
+        if (count < 17) throw new IOException("Missing bundled libraries");
         System.out.println("Verified Java ZipFile headers and CRCs: " + count + " nested jars");
     }
 }

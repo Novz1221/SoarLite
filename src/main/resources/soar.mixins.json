@@ -30,8 +30,7 @@
 		"minecraft.text.MixinTextVisitFactory",
 		"minecraft.world.MixinBiome",
 		"minecraft.world.MixinClientWorldProperties",
-		"minecraft.world.MixinWorld",
-		"viafabricplus.MixinMinecraftClient"
+		"minecraft.world.MixinWorld"
 	],
 	"injectors": {
 		"defaultRequire": 1

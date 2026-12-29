@@ -215,7 +215,7 @@ setting.clientspoof.custom=カスタムクライアント
 setting.clientspoof.custom.description=偽装用のカスタムクライアント名
 
 tips.oldanimations.title=ヒント:
-tips.oldanimations.content=旧アニメーションを使用するには、ViaFabricPlusプロトコルでクロスバージョンを1.8.xに設定する必要があります。設定しない場合、クラッシュする可能性があります。
+tips.oldanimations.content=旧アニメーションはクライアント側の演出のみを変更します。26.3 対応のサーバーをご利用ください。
 
 mod.watermark.name=ウォーターマーク
 mod.watermark.description=カスタムウォーターマークテキストを表示
@@ -274,8 +274,6 @@ setting.lyrics.display.description=現在再生中の音楽の歌詞を表示
 mod.playtimedisplay.name=プレイ時間表示
 mod.playtimedisplay.description=プレイ時間を表示
 
-mod.protocolversion.name=プロトコルバージョン
-mod.protocolversion.description=プロトコルバージョンを表示
 
 mod.zoom.name=ズーム
 mod.zoom.description=視点をズーム
@@ -468,9 +466,7 @@ setting.time.description=時間を設定
 setting.max=最大
 setting.max.description=最大値を設定
 setting.oldbreaking=古い破壊
-setting.oldbreaking.description=剣や食事時のブロックアニメーションを復元
 setting.disableattackcooldown=攻撃クールダウン無効
-setting.disableattackcooldown.description=剣の攻撃クールダウンを防止
 setting.oldpvpsounds=古いPVPサウンド
 setting.oldpvpsounds.description=新しいPVPサウンドを無効化
 setting.oldrod=古い釣竿

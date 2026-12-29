@@ -60,7 +60,6 @@ public class ModManager {
 		mods.add(new PitchDisplayMod());
 		mods.add(new PlayerCounterMod());
 		mods.add(new PlayTimeDisplayMod());
-		mods.add(new ProtocolVersionMod());
 		mods.add(new ReachDisplayMod());
 		mods.add(new ServerIPDisplayMod());
 		mods.add(new SpeedometerMod());

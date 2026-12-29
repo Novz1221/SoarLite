@@ -194,8 +194,6 @@ mod.weatherdisplay.description=Display world weather
 mod.playtimedisplay.name=Play Time Display
 mod.playtimedisplay.description=Display playing time
 
-mod.protocolversion.name=Protocol Version
-mod.protocolversion.description=Display the Protocol Version
 
 mod.zoom.name=Zoom
 mod.zoom.description=Zoom in on a viewpoint
@@ -321,7 +319,7 @@ setting.lyrics.display=Lyrics Display
 setting.lyrics.display.description=Show lyrics for the currently playing music
 
 tips.oldanimations.title=Tips:
-tips.oldanimations.content=Currently, Old Animations requires ViaFabricPlus protocol cross-version to 1.8.x to be enabled, otherwise it will crash
+tips.oldanimations.content=Old Animations changes local effects only. Use Minecraft 26.3 servers.
 
 mod.particles.name=Particles
 mod.particles.description=Customize the particles
@@ -466,9 +464,7 @@ setting.time.description=Set the time
 setting.max=Max
 setting.max.description=Set the max
 setting.oldbreaking=Old Breaking
-setting.oldbreaking.description=Return to blocking animation while sword or eating
 setting.disableattackcooldown=Disable Attack Cooldown
-setting.disableattackcooldown.description=Prevents the sword from going down on cooldown when attacking
 setting.oldpvpsounds=Old PvP Sounds
 setting.oldpvpsounds.description=Disable sound for new PvP
 setting.oldrod=Old Rod
