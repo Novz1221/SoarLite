@@ -1,0 +1,28 @@
+{
+	"schemaVersion": 1,
+	"id": "soarclient",
+	"version": "8.0.0",
+	"name": "SoarLite GL",
+	"description": "OpenGL edition of https://github.com/Eatgrapes/SoarClient-fork",
+	"authors": [
+		"EldoDebug",
+		"Eatgrapes",
+		"CubeWhy",
+		"LazyChara"
+	],
+	"contact": {
+		"homepage": "https://eatgrapes.github.io/Soar-fork_Web/"
+	},
+	"icon": "assets/soar/logo.png",
+	"environment": "client",
+	"accessWidener": "soar.accesswidener",
+	"mixins": [
+		"soar.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"fabric-api": "*",
+		"minecraft": "~26.2",
+		"java": ">=25"
+	}
+}

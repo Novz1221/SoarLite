@@ -1,0 +1,35 @@
+name: SoarLite OpenGL
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: bash gradlew build --console=plain
+      - name: Check mod contents
+        run: |
+          jar=build/libs/SoarLite-GL-8.0.0.jar
+          unzip -tq "$jar"
+          jar tf "$jar" > entries.txt
+          grep 'skia/gl/Canvas.class' entries.txt
+          grep 'fabric.mod.json' entries.txt
+          if grep -i skija entries.txt; then exit 1; fi
+          du -h "$jar"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SoarLite-GL-MC26.2
+          path: build/libs/SoarLite-GL-8.0.0.jar
+          if-no-files-found: error
