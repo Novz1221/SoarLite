@@ -1,6 +1,7 @@
 package com.soarclient.skia.gl;
 
 import static org.lwjgl.opengl.GL33C.*;
+import static org.lwjgl.opengl.ARBClipControl.glClipControl;
 import org.lwjgl.opengl.GL;
 import org.lwjgl.BufferUtils;
 import java.nio.ByteBuffer;
