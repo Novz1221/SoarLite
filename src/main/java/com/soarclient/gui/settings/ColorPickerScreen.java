@@ -40,7 +40,6 @@ public final class ColorPickerScreen extends Screen {
         x=(width/layout.scale()-440)/2; y=(height/layout.scale()-360)/2;
         hex=new EditBox(font,0,0,200,24,Component.literal("Hex color"));
         hex.setMaxLength(7);
-        hex.setFilter(value->value.matches("#?[0-9a-fA-F]{0,6}"));
         hex.setValue(AppearanceConfig.hex(color));
         hex.setResponder(value -> {
             if (value.matches("#?[0-9a-fA-F]{6}")) {
