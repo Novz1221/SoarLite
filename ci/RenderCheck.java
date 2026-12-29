@@ -34,7 +34,8 @@ public class RenderCheck {
         c.save();
         c.translate(20,20);
         c.clipRRect(RRect.makeXYWH(0,0,80,80,12),ClipMode.INTERSECT,true);
-        c.drawImageRect(logo,Rect.makeWH(80,80));
+        p.setColor(0xff000000);
+        c.drawImageRect(logo,Rect.makeWH(logo.getWidth(),logo.getHeight()),Rect.makeWH(80,80),p);
         c.restore();
         p.setColor(0xff000000);
         c.drawString("SoarLite",120,68,font,p);
@@ -50,7 +51,7 @@ public class RenderCheck {
             if(x<100 && pixel!=-1)logoPixels++;
             if(x>=120 && (pixel&255)<100)ink++;
         }
-        check(ink>50 && logoPixels>50,"black text and image");
+        check(ink>50 && logoPixels>50,"black text and image: ink="+ink+", logo="+logoPixels);
         System.out.println("OpenGL checks passed: "+ink+" dark text pixels, "+logoPixels+" image pixels");
         c.close();glDeleteTextures(target);glfwDestroyWindow(window);glfwTerminate();
     }

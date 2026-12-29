@@ -1,30 +1,31 @@
 name: SoarLite OpenGL
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
 permissions:
   contents: read
 jobs:
   renderer:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '25'
       - run: bash ci/check.sh
   build:
+    needs: renderer
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '25'
@@ -39,8 +40,10 @@ jobs:
           grep 'fabric.mod.json' entries.txt
           if grep -i skija entries.txt; then exit 1; fi
           du -h "$jar"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: SoarLite-GL-MC26.2
-          path: build/libs/SoarLite-GL-8.0.0.jar
-          if-no-files-found: error
+      - name: Save tested build to private repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "gl-8.0.0-${GITHUB_RUN_NUMBER}" build/libs/SoarLite-GL-8.0.0.jar \
+            --target "$GITHUB_SHA" --prerelease --title "SoarLite GL 8.0.0 · Minecraft 26.2" \
+            --notes 'Fabric API, Java 25, OpenGL 3.3. Renderer tested in Mesa; Android launcher compatibility unverified. Based on https://github.com/Eatgrapes/SoarClient-fork (MIT).'
