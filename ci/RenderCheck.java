@@ -24,6 +24,9 @@ public class RenderCheck {
         int target = glGenTextures();
         glBindTexture(GL_TEXTURE_2D, target);
         glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA8,320,120,0,GL_RGBA,GL_UNSIGNED_BYTE,new int[320*120]);
+        int fbo = glGenFramebuffers();
+        glBindFramebuffer(GL_DRAW_FRAMEBUFFER, fbo);
+        glFramebufferTexture2D(GL_DRAW_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, target, 0);
         Canvas c = new Canvas();
         Path assets = Path.of("src/main/resources/assets/soar");
         Font font = new Font(new Typeface(Files.readAllBytes(assets.resolve("fonts/Inter-Regular-CJKsc.ttf"))),20);
@@ -40,7 +43,7 @@ public class RenderCheck {
         p.setColor(0xff000000);
         c.drawString("SoarLite",120,68,font,p);
         c.end();
-        check(glGetInteger(GL_TEXTURE_BINDING_2D)==target && glGetInteger(GL_DRAW_FRAMEBUFFER_BINDING)==0,"state restore");
+        check(glGetInteger(GL_TEXTURE_BINDING_2D)==target && glGetInteger(GL_DRAW_FRAMEBUFFER_BINDING)==fbo,"state restore");
         int[] pixels=new int[320*120];
         glGetTexImage(GL_TEXTURE_2D,0,GL_RGBA,GL_UNSIGNED_BYTE,pixels);
         check(glGetError()==GL_NO_ERROR,"GL error");
@@ -53,6 +56,6 @@ public class RenderCheck {
         }
         check(ink>50 && logoPixels>50,"black text and image: ink="+ink+", logo="+logoPixels);
         System.out.println("OpenGL checks passed: "+ink+" dark text pixels, "+logoPixels+" image pixels");
-        c.close();glDeleteTextures(target);glfwDestroyWindow(window);glfwTerminate();
+        c.close();glDeleteFramebuffers(fbo);glDeleteTextures(target);glfwDestroyWindow(window);glfwTerminate();
     }
 }

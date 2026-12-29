@@ -169,7 +169,7 @@ public final class Canvas {
     private final Deque<State> stack=new ArrayDeque<>();
     private Matrix3x2f matrix=new Matrix3x2f();
     private float alpha=1;
-    private int program,vao,vbo,fbo,bound,atlas,penX,penY,row;
+    private int program,vao,vbo,bound,atlas,penX,penY,row;
     private record Key(Typeface face,int glyph,int height) {}
     private record Tile(int x,int y,int w,int h,int dx,int dy) {}
     private final Map<Key,Tile> tiles=new HashMap<>();
@@ -184,7 +184,7 @@ public final class Canvas {
         program=glCreateProgram(); glAttachShader(program,v);glAttachShader(program,f);glLinkProgram(program);
         glDeleteShader(v);glDeleteShader(f);
         if(glGetProgrami(program,GL_LINK_STATUS)==0) throw new IllegalStateException(glGetProgramInfoLog(program));
-        vao=glGenVertexArrays();vbo=glGenBuffers();fbo=glGenFramebuffers();
+        vao=glGenVertexArrays();vbo=glGenBuffers();
         glBindVertexArray(vao);glBindBuffer(GL_ARRAY_BUFFER,vbo);
         for(int i=0;i<5;i++){
             glEnableVertexAttribArray(i);
@@ -207,9 +207,6 @@ public final class Canvas {
             bound=-1;vertices.clear();stack.clear();clips.clear();matrix.identity();alpha=1;
             while(!retired.isEmpty()) glDeleteTextures(retired.remove());
             if(program==0) init();
-            glBindFramebuffer(GL_DRAW_FRAMEBUFFER,fbo);
-            glFramebufferTexture2D(GL_DRAW_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_TEXTURE_2D,target,0);
-            if(glCheckFramebufferStatus(GL_DRAW_FRAMEBUFFER)!=GL_FRAMEBUFFER_COMPLETE) throw new IllegalStateException("Invalid UI target");
             glViewport(0,0,width,height);glUseProgram(program);
             glBindVertexArray(vao);glBindBuffer(GL_ARRAY_BUFFER,vbo);
             glUniform2f(glGetUniformLocation(program,"screen"),width,height);
@@ -227,7 +224,7 @@ public final class Canvas {
     public void close(){
         if(program!=0){
             glDeleteTextures(atlas);glDeleteProgram(program);glDeleteVertexArrays(vao);
-            glDeleteBuffers(vbo);glDeleteFramebuffers(fbo);program=0;tiles.clear();penX=penY=row=0;
+            glDeleteBuffers(vbo);program=0;tiles.clear();penX=penY=row=0;
         }
     }
     public void save(){stack.push(new State(new Matrix3x2f(matrix),alpha,clips.size()));}

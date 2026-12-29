@@ -12,9 +12,11 @@ final class GLState {
     private final boolean[] enabled = new boolean[CAPS.length];
     private final ByteBuffer mask = ByteBuffer.allocateDirect(4);
     private int fbo, vao, program, buffer, unit, texture, sampler, src, dst, srcA, dstA, eq, eqA, origin, depth, pbo;
+    private boolean depthMask;
 
     void capture() {
         fbo = glGetInteger(GL_DRAW_FRAMEBUFFER_BINDING);
+        depthMask = glGetBoolean(GL_DEPTH_WRITEMASK);
         vao = glGetInteger(GL_VERTEX_ARRAY_BINDING);
         buffer = glGetInteger(GL_ARRAY_BUFFER_BINDING);
         program = glGetInteger(GL_CURRENT_PROGRAM);
@@ -38,6 +40,7 @@ final class GLState {
         glBindBuffer(GL_PIXEL_UNPACK_BUFFER,0);
         for (int key: UNPACK) glPixelStorei(key, key == GL_UNPACK_ALIGNMENT ? 1 : 0);
         for (int cap: CAPS) glDisable(cap);
+        glDepthMask(false);
         glColorMaski(0,true,true,true,true);
         glEnable(GL_BLEND);
         glBlendEquation(GL_FUNC_ADD);
@@ -46,6 +49,7 @@ final class GLState {
 
     void restore() {
         if (GL.getCapabilities().GL_ARB_clip_control) glClipControl(origin,depth);
+        glDepthMask(depthMask);
         glBindFramebuffer(GL_DRAW_FRAMEBUFFER,fbo);
         glBindVertexArray(vao);
         glBindBuffer(GL_ARRAY_BUFFER,buffer);
